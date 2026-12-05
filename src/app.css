@@ -554,3 +554,34 @@ figcaption {
 @media (forced-colors: active) {
   .indice a[aria-current] { border-color: currentColor; }
 }
+
+/* O cartaz usa a mesma margem de leitura do cabeçalho e do roteiro. */
+@media (min-width: 761px) {
+  .cartaz__miolo { max-width: none; }
+  .cartaz__texto {
+    padding-left: max(var(--margem), calc(50vw + -600px));
+  }
+  .cartaz h1 { font-size: clamp(52px, 6vw, 96px); line-height: .93; }
+}
+@media (max-width: 760px) {
+  .cartaz h1 { line-height: .95; }
+}
+.rodape__miolo {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr);
+  align-items: start;
+}
+.rodape__marca { align-items: center; }
+.rodape__grupos { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.acoes-flutuantes .zap-flutuante {
+  background: var(--cor-vinho);
+  color: var(--cor-ouro-claro);
+  border: 2px solid var(--cor-ouro);
+}
+.acoes-flutuantes .zap-flutuante:is(:hover, :focus-visible) {
+  background: var(--cor-ouro);
+  color: var(--cor-vinho);
+}
+@media (max-width: 760px) {
+  .rodape__miolo, .rodape__grupos { grid-template-columns: minmax(0, 1fr); }
+}

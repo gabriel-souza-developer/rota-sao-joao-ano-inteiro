@@ -28,7 +28,7 @@ Escala de espaço de 8, 16, 24, 40, 64 e 96 px com margens fluidas de no mínimo
 | Roteiro | **Navigation Menu**, **Item Group**, **Item Content**, **Item Media** e **Badge** da ObsidianUI. Os itens usam listado ordenado, horário, nome e foto ilustrativa. O índice tem links para trechos da mesma página. |
 | Contato | **Discover Button** da ObsidianUI com ícone do WhatsApp. A camada decorativa **Border Beam**, da Libraries.dev, usa somente a máscara e o gradiente da variante CSS de rotação, com uma passagem breve ao focar ou passar o cursor. |
 | Rodapé | **Footer** da ObsidianUI. Adaptação da estrutura de introdução, grupos de links e faixa de créditos. O **Motion Footer**, de Hossain Jahed no 21st.dev, orienta a entrada discreta da seção. O perfil exibido é o Instagram oficial da rota. |
-| Atalhos flutuantes | Componente React **Ações flutuantes** do Motor, com fundo azul-petróleo, seta sobre o WhatsApp e o mesmo destino do CTA. |
+| Atalhos flutuantes | Componente React **Ações flutuantes** do Motor, com fundo vinho, contorno dourado, seta sobre o WhatsApp e o mesmo destino do CTA. |
 
 As adaptações ObsidianUI partem do registro público MIT na revisão `e3c0635`. Border Beam parte do CSS MIT na revisão `a1b5bde`. Os avisos integrais estão em `src/componentes/obsidianui-LICENSE.txt` e `src/componentes/libraries-dev-LICENSE.txt`. Código de v0 e 21st.dev não foi incorporado. O registro das páginas consultadas fica em `DIRECAO-VISUAL.md`.
 
