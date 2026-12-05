@@ -1,26 +1,15 @@
-/* Ações flutuantes: PADRÃO EM TODO PROJETO (referencias/componentes.md).
- * WhatsApp (ícone oficial) + "voltar ao topo" empilhado acima, mesmo canto.
- * - O WhatsApp existe sempre, inclusive sem JS; a entrada é só CSS
- *   (animation-delay), nunca estado React, porque o prerenderizar.mjs
- *   captura o HTML antes de qualquer timeout.
- * - O "voltar ao topo" é conveniência de navegação: aparece depois de 500px
- *   de rolagem e pode ficar ausente sem JS.
- * Cores: troque as variáveis --flutuante-* no :root do projeto. */
 import { useEffect, useState } from "react";
 import "./acoes-flutuantes.css";
+import { whatsappRota } from "./contato";
 
 type Props = {
-  /** Link completo do WhatsApp, ex.: https://wa.me/5583999999999 */
-  whatsapp: string;
-  /** Número legível, usado no aria-label */
-  numero: string;
   /** Texto que expande no hover (desktop) */
   texto?: string;
   /** Âncora do topo da página */
   topo?: string;
 };
 
-export function AcoesFlutuantes({ whatsapp, numero, texto = "Falar pelo WhatsApp", topo = "#topo" }: Props) {
+export function AcoesFlutuantes({ texto = "Falar pelo WhatsApp", topo = "#inicio" }: Props) {
   const [visivel, setVisivel] = useState(false);
 
   useEffect(() => {
@@ -47,7 +36,7 @@ export function AcoesFlutuantes({ whatsapp, numero, texto = "Falar pelo WhatsApp
           <path d="M6 15l6-6 6 6" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
         </svg>
       </a>
-      <a href={whatsapp} target="_blank" rel="noopener" aria-label={"Falar pelo WhatsApp, número " + numero} className="zap-flutuante">
+      {whatsappRota && <a href={whatsappRota} target="_blank" rel="noopener" aria-label="Falar com a Rota São João pelo WhatsApp" className="zap-flutuante">
         <svg viewBox="0 0 32 32" aria-hidden="true" focusable="false" className="zap-flutuante__icone">
           <path
             fill="currentColor"
@@ -55,7 +44,7 @@ export function AcoesFlutuantes({ whatsapp, numero, texto = "Falar pelo WhatsApp
           />
         </svg>
         <span className="zap-flutuante__texto">{texto}</span>
-      </a>
+      </a>}
     </div>
   );
 }

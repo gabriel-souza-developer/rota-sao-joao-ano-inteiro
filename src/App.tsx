@@ -1,4 +1,5 @@
-import { useEffect, useState } from 'react'
+import { AcoesFlutuantes } from './componentes/acoes-flutuantes'
+import { whatsappRota } from './componentes/contato'
 import './app.css'
 
 const paradas = [
@@ -16,8 +17,28 @@ const paradas = [
 ]
 
 function App() {
-  const [topo, setTopo] = useState(false)
-  useEffect(() => { const onScroll = () => setTopo(window.scrollY > 500); onScroll(); window.addEventListener('scroll', onScroll, { passive: true }); return () => window.removeEventListener('scroll', onScroll) }, [])
-  return <><a className="pular" href="#conteudo">Pular para o conteúdo</a><header className="cabecalho"><a className="marca" href="#inicio"><img src={`${import.meta.env.BASE_URL}logo.jpg`} alt="" width="52" height="52"/><span>ROTA SÃO JOÃO<br/><small>O ANO INTEIRO</small></span></a><nav aria-label="Navegação principal"><a href="#roteiro">O roteiro</a><a href="https://www.instagram.com/rotasaojoaooanointeiro/">Instagram ↗</a></nav></header><main id="inicio"><section className="hero" style={{ backgroundImage: `linear-gradient(90deg,rgba(41,18,14,.91),rgba(41,18,14,.55)),url(${import.meta.env.BASE_URL}fotos/bandeirinhas-ilustrativa.jpg)` }}><div className="hero__inner"><p className="eyebrow">PARAÍBA · CULTURA · TRADIÇÃO</p><h1>São João<br/><em>o ano inteiro.</em></h1><p className="chamada">Por trás da festa, uma cultura que vive o ano inteiro.</p><a className="botao" href="#roteiro">Conheça o roteiro <span aria-hidden="true">↗</span></a></div><div className="hero__base"><span>CAMPINA GRANDE &nbsp; · &nbsp; RIACHÃO DO BACAMARTE &nbsp; · &nbsp; POCINHOS</span><span>Imagem ilustrativa</span></div></section><section id="conteudo" className="introducao"><p className="eyebrow">UM CONVITE PARA CONHECER</p><h2>O São João acontece<br/><em>muito além da festa.</em></h2><p>Um roteiro para conhecer os lugares, as pessoas e as tradições que mantêm viva a cultura junina na Paraíba.</p></section><section id="roteiro" className="roteiro"><div className="roteiro__cabeca"><div><p className="eyebrow">O CAMINHO DA CULTURA</p><h2>Um roteiro.<br/><em>Muitas histórias.</em></h2></div><p>Do Parque do Povo ao artesanato de Pocinhos, vamos conhecer os bastidores, os sabores e as pessoas que fazem a festa acontecer.</p></div><ol className="paradas">{paradas.map(([hora,nome,cidade,descricao],i)=><li className="parada" key={nome}><span className="numero">{String(i+1).padStart(2,'0')}</span><div>{cidade && <p className="local">{cidade}</p>}<h3>{nome}</h3><p className="descricao">{descricao}</p></div><span className="hora">{hora}</span></li>)}</ol></section><section className="convite"><div><p className="eyebrow">A FESTA CONTINUA</p><h2>A cultura junina<br/><em>está viva por aqui.</em></h2><p>Acompanhe a rota e descubra mais sobre esse encontro com a cultura paraibana.</p><a className="botao" href="https://www.instagram.com/rotasaojoaooanointeiro/">Acompanhe no Instagram <span aria-hidden="true">↗</span></a></div><figure><img src={`${import.meta.env.BASE_URL}fotos/festa-ilustrativa.jpg`} alt="Celebração popular iluminada, imagem ilustrativa" width="1600" height="1067" loading="lazy"/><figcaption>Imagem ilustrativa</figcaption></figure></section></main><footer><div><img src={`${import.meta.env.BASE_URL}logo.jpg`} alt="" width="60" height="60"/><strong>Rota São João<br/>o Ano Inteiro</strong></div><p>Campina Grande · Riachão do Bacamarte · Pocinhos</p><a href="https://www.instagram.com/rotasaojoaooanointeiro/">Instagram ↗</a><p className="creditos">Imagens ilustrativas: <a href="https://unsplash.com/photos/colorful-paper-flags-over-walkway-Z2sPIUCLmKw">Eduardo Amorim</a> e <a href="https://unsplash.com/photos/people-gathered-at-a-vibrant-colorfully-lit-cultural-celebration-pY4BV9olyvE">Karla Vidal</a>, via Unsplash.</p></footer>{topo && <a className="voltar" href="#inicio" aria-label="Voltar ao topo">↑</a>}</>
+  return <><a className="pular" href="#conteudo">Pular para o conteúdo</a><header className="cabecalho"><a className="marca" href="#inicio"><img src={`${import.meta.env.BASE_URL}logo.jpg`} alt="" width="52" height="52"/><span>ROTA SÃO JOÃO<br/><small>O ANO INTEIRO</small></span></a><nav aria-label="Navegação principal"><a href="#roteiro">O roteiro</a><a href="https://www.instagram.com/rotasaojoaooanointeiro/">Instagram ↗</a></nav></header><main id="inicio"><section className="hero" style={{ backgroundImage: `linear-gradient(90deg,rgba(41,18,14,.91),rgba(41,18,14,.55)),url(${import.meta.env.BASE_URL}fotos/bandeirinhas-ilustrativa.jpg)` }}><div className="hero__inner"><p className="eyebrow">PARAÍBA · CULTURA · TRADIÇÃO</p><h1>São João<br/><em>o ano inteiro.</em></h1><p className="chamada">Por trás da festa, uma cultura que vive o ano inteiro.</p><a className="botao" href="#roteiro">Ver paradas e horários <span aria-hidden="true">↓</span></a></div><div className="hero__base"><span>CAMPINA GRANDE &nbsp; · &nbsp; RIACHÃO DO BACAMARTE &nbsp; · &nbsp; POCINHOS</span><span>Imagem ilustrativa</span></div></section><section id="conteudo" className="introducao"><p className="eyebrow">UM CONVITE PARA CONHECER</p><h2>O São João acontece<br/><em>muito além da festa.</em></h2><p>Um roteiro para conhecer os lugares, as pessoas e as tradições que mantêm viva a cultura junina na Paraíba.</p></section><section id="roteiro" className="roteiro"><div className="roteiro__cabeca"><div><p className="eyebrow">O CAMINHO DA CULTURA</p><h2>Um roteiro.<br/><em>Muitas histórias.</em></h2></div><p>Do Parque do Povo ao artesanato de Pocinhos, vamos conhecer os bastidores, os sabores e as pessoas que fazem a festa acontecer.</p></div><ol className="paradas">{paradas.map(([hora,nome,cidade,descricao],i)=><li className="parada" key={nome}><span className="numero">{String(i+1).padStart(2,'0')}</span><div>{cidade && <p className="local">{cidade}</p>}<h3>{nome}</h3><p className="descricao">{descricao}</p></div><span className="hora">{hora}</span></li>)}</ol></section><section id="contato" className="convite">
+  <div>
+    <h2>Vamos conhecer<br/><em>essa rota?</em></h2>
+    <p>Se quiser saber mais sobre as oficinas, os encontros com as quadrilhas ou o percurso entre as cidades, fale com a gente pelo WhatsApp.</p>
+    <a className="botao" href={whatsappRota}>
+      Conversar pelo WhatsApp <span aria-hidden="true">↗</span>
+    </a>
+  </div>
+  <figure><img src={`${import.meta.env.BASE_URL}fotos/festa-ilustrativa.jpg`} alt="Celebração popular iluminada, imagem ilustrativa" width="1600" height="1067" loading="lazy"/><figcaption>Imagem ilustrativa</figcaption></figure></section></main><footer className="rodape">
+  <div className="rodape__marca">
+    <img src={`${import.meta.env.BASE_URL}logo.jpg`} alt="" width="60" height="60" loading="lazy"/>
+    <strong>Rota São João<br/>o Ano Inteiro</strong>
+  </div>
+  <nav aria-label="Navegação do rodapé">
+    <strong>Explore o percurso</strong>
+    <a href="#roteiro">Paradas e horários</a>
+    <a href="#inicio">Início da página</a>
+  </nav>
+  <div className="rodape__social">
+    <strong>Instagram da rota</strong>
+    <a href="https://www.instagram.com/rotasaojoaooanointeiro/">@rotasaojoaooanointeiro</a>
+  </div>
+  <p className="creditos">Imagens ilustrativas: <a href="https://unsplash.com/photos/colorful-paper-flags-over-walkway-Z2sPIUCLmKw">Eduardo Amorim</a> e <a href="https://unsplash.com/photos/people-gathered-at-a-vibrant-colorfully-lit-cultural-celebration-pY4BV9olyvE">Karla Vidal</a>, via Unsplash.</p></footer><AcoesFlutuantes /></>
 }
 export default App

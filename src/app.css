@@ -6,3 +6,38 @@
 
 footer>a{min-height:44px;display:inline-flex;align-items:center}
 @media(max-width:600px){.parada{padding-right:48px}.roteiro__cabeca{padding-right:36px}.convite>div{padding-right:70px}footer{padding-right:76px}}
+
+.rodape {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr 1.1fr;
+  gap: 28px;
+  align-items: start;
+}
+.rodape__marca strong {
+  font-family: Fraunces, serif;
+  font-size: 20px;
+}
+.rodape nav, .rodape .rodape__social {
+  display: grid;
+  justify-items: start;
+  gap: 0;
+}
+.rodape nav strong, .rodape__social strong {
+  color: #f0bf60;
+  margin-bottom: 8px;
+}
+.rodape nav a, .rodape__social a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  text-underline-offset: 4px;
+}
+.rodape .creditos {
+  grid-column: 1 / -1;
+  margin: 0;
+  padding-top: 20px;
+  border-top: 1px solid #ffffff40;
+}
+@media(max-width:700px) {
+  .rodape {grid-template-columns: 1fr; padding-right: 76px;}
+}
