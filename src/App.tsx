@@ -93,7 +93,7 @@ function App() {
             </div>
 
             <figure className="cartaz__foto">
-              <img src={`${fotos}bandeirinhas-ilustrativa.jpg`} width="1600" height="1067" alt="Bandeirinhas coloridas enfeitam uma rua" fetchPriority="high" />
+              <img src={`${fotos}campina-grande-a-noite.jpg`} width="735" height="716" alt="Vista aérea noturna do São João em Campina Grande, com a multidão sob as bandeirinhas iluminadas" fetchPriority="high" />
               
             </figure>
           </div>

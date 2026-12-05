@@ -33,8 +33,7 @@ export function Rodape({ logo }: { logo: string }) {
         </div>
       </div>
       <p className="creditos">
-        Fotografias de <a href="https://unsplash.com/photos/colorful-paper-flags-over-walkway-Z2sPIUCLmKw">Eduardo Amorim</a>{' e '}
-        <a href="https://unsplash.com/photos/people-gathered-at-a-vibrant-colorfully-lit-cultural-celebration-pY4BV9olyvE">Karla Vidal</a>, via Unsplash.
+        Fotografia de encerramento de <a href="https://unsplash.com/photos/people-gathered-at-a-vibrant-colorfully-lit-cultural-celebration-pY4BV9olyvE">Karla Vidal</a>, via Unsplash.
       </p>
     </footer>
   )

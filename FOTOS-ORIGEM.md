@@ -20,3 +20,5 @@ Imagens disponíveis pela [licença Unsplash](https://unsplash.com/license), red
 - `parada-09.jpg` · Wouter Supardi Salari · [Fotografia original](https://unsplash.com/photos/a-close-up-of-corn-on-the-cob-HE_MjmWh9eQ).
 - `parada-10.jpg` · Amy-Leigh Barnard · [Fotografia original](https://unsplash.com/photos/people-walking-on-corridor-looking-at-painting-H3APOiYLyzk).
 - `parada-11.jpg` · Vivu Vietnam · [Fotografia original](https://unsplash.com/photos/people-in-traditional-clothing-dancing-outdoors-during-a-festival-Tv_zOTVNr8Y).
+
+Abertura atual: fotografia aérea noturna de Campina Grande fornecida pelo usuário para o hero. Autoria não informada.
