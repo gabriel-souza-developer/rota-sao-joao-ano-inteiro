@@ -613,3 +613,16 @@ figcaption {
 .mapa-rota h2 {font:700 clamp(34px,5vw,64px)/1 Fraunces,serif;margin:0}
 .mapa-rota p {line-height:1.6;max-width:68ch}
 .mapa-rota iframe {display:block;width:100%;height:clamp(365px,55vw,540px);border:1px solid var(--cor-fio);border-radius:var(--raio-foto)}
+
+.faixa-percurso {display:block;background:var(--cor-ouro);color:var(--cor-vinho);text-decoration:none;}
+.faixa-percurso:focus-visible {outline:3px solid var(--cor-vinho);outline-offset:-4px;}
+.faixa-percurso:hover li {text-decoration:underline;text-underline-offset:.2em;}
+.faixa-percurso .cartaz__cidades {margin:0;display:flex;flex-wrap:nowrap;align-items:center;justify-content:center;gap:0;padding:14px 12px;list-style:none;}
+.cartaz__cidades li {display:flex;align-items:center;}
+.cartaz__cidades li + li::before {content:'';width:clamp(12px,3vw,40px);height:1px;background:currentColor;opacity:.55;margin-inline:clamp(6px,1.2vw,18px);}
+@media(max-width:540px){
+  .faixa-percurso .cartaz__cidades {display:grid;grid-template-columns:1fr 1.25fr .8fr;max-width:420px;margin:auto;font-size:.96rem;text-align:center;}
+  .cartaz__cidades li {justify-content:center;padding-inline:6px;line-height:1.25;}
+  .cartaz__cidades li + li {border-left:1px solid var(--cor-terracota);}
+  .cartaz__cidades li + li::before {display:none;}
+}

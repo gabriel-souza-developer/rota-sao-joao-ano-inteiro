@@ -98,11 +98,13 @@ function App() {
             </figure>
           </div>
 
-          <ul className="cartaz__cidades" aria-label="Cidades da rota">
-            <li>Campina Grande</li>
-            <li>Riachão do Bacamarte</li>
-            <li>Pocinhos</li>
-          </ul>
+          <a className="faixa-percurso" href="#mapa" aria-label="Ver no mapa o percurso de Campina Grande a Pocinhos, passando por Riachão do Bacamarte">
+            <ol className="cartaz__cidades">
+              <li>Campina Grande</li>
+              <li>Riachão do Bacamarte</li>
+              <li>Pocinhos</li>
+            </ol>
+          </a>
         </section>
 
         <section id="roteiro" className="guia" aria-labelledby="titulo-roteiro">
