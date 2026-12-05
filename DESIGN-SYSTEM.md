@@ -39,3 +39,5 @@ As adaptações ObsidianUI partem do registro público MIT na revisão `e3c0635`
 - As fotos têm proporção definida e legenda de imagem ilustrativa. As imagens das paradas são carregadas sob demanda. Créditos em `FOTOS-ORIGEM.md`.
 - Movimento vem da entrada do cartaz, do realce do índice e dos controles. O modo reduzido mantém os estados e desliga entradas, rolagem suave e efeitos decorativos.
 - A versão pré-renderizada conserva o roteiro, as âncoras, imagens e links. A seta contextual aparece com JavaScript após 500 px. O rodapé oferece também um link fixo para o início.
+
+A abertura do roteiro usa o ícone Flag Triangle Right da Lucide, girado para compor um pequeno varal de bandeirinhas nas cores da rota. O ornamento fica fora da leitura assistiva. A licença acompanha o arquivo em `public/icones/`.

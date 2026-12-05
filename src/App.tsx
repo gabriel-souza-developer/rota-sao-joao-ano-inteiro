@@ -107,6 +107,7 @@ function App() {
         <section id="roteiro" className="guia" aria-labelledby="titulo-roteiro">
           <div className="guia__miolo">
             <div className="guia__abertura">
+              <div className="bandeirolas" aria-hidden="true">{[0, 1, 2, 3, 4].map(i => <i key={i} />)}</div>
               <h2 id="titulo-roteiro">Por dentro<br /><em>do roteiro.</em></h2>
               <p>Começamos no Parque do Povo. Pelo caminho, dançamos com os Tropeiros da Borborema, conhecemos o labirinto das artesãs do Grilo e provamos os sabores de Pocinhos.</p>
               <fieldset className="dias"><legend>Escolha o dia do roteiro</legend>
@@ -116,8 +117,8 @@ function App() {
               </fieldset>
             </div>
             <div className="programacao">
-              <section className="dia-um"><h3>Dia 1</h3><Paradas paradas={paradas.slice(0, 7)} /></section>
-              <section className="dia-dois"><h3>Dia 2</h3><Paradas paradas={paradas.slice(7)} /></section>
+              <section className="dia-um"><h3>Dia 1 <small>7 paradas</small></h3><Paradas paradas={paradas.slice(0, 7)} /></section>
+              <section className="dia-dois"><h3>Dia 2 <small>4 paradas</small></h3><Paradas paradas={paradas.slice(7)} /></section>
             </div>
           </div>
         </section>

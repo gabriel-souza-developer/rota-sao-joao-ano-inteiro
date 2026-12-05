@@ -245,11 +245,7 @@ figcaption {
   list-style: none;
 }
 
-.cartaz__cidades li + li::before {
-  content: '✦' / '';
-  margin-inline: clamp(6px, 2vw, 24px);
-  font-size: 0.6em;
-}
+.cartaz__cidades { column-gap: clamp(14px, 3vw, 40px); row-gap: 4px; }
 
 .guia,
 .convite,
@@ -602,3 +598,10 @@ figcaption {
   .menu-celular nav {position:absolute; z-index:20; right:0; top:100%; min-width:155px; padding:10px 16px; background:var(--cor-creme); border:1px solid var(--cor-fio);}
   .menu-celular ul {flex-direction:column;}
 }
+
+.bandeirolas {display:flex; width:fit-content; gap:3px; margin-bottom:18px; border-top:1px solid var(--cor-vinho);}
+.bandeirolas i {width:22px; height:22px; background:var(--cor-terracota); mask:url('/icones/bandeirinha.svg') center / contain no-repeat; transform:rotate(90deg);}
+.bandeirolas i:nth-child(3n + 2) {background:var(--cor-petroleo);}
+.bandeirolas i:nth-child(3n) {background:var(--cor-ouro);}
+.programacao section > h3 small {font:600 .85rem Archivo,sans-serif; color:var(--cor-petroleo); margin-inline-start:8px; white-space:nowrap;}
+.dias label:has(:focus-visible) {outline:2px solid var(--cor-terracota); outline-offset:2px;}
