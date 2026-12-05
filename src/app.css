@@ -623,3 +623,7 @@ figcaption {
   .faixa-percurso .cartaz__cidades {display:grid;grid-template-columns:1fr 1.25fr .8fr;gap:4px;max-width:420px;margin:auto;font-size:.96rem;text-align:center;}
   .cartaz__cidades li {justify-content:center;padding-inline:6px;line-height:1.25;}
 }
+.link-etapa {display:inline-flex;gap:8px;align-items:center;min-height:44px;color:var(--cor-petroleo);font-weight:700;text-underline-offset:4px;}
+.programacao > .link-etapa {margin-top:16px;}
+.mapa-acoes {display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 24px;margin-top:8px;}
+@media(max-width:760px){.mapa-acoes {padding-inline-end:48px;}}

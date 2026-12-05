@@ -122,6 +122,7 @@ function App() {
             <div className="programacao">
               <section className="dia-um"><h3>Dia 1 <small>7 paradas</small></h3><Paradas paradas={paradas.slice(0, 7)} /></section>
               <section className="dia-dois"><h3>Dia 2 <small>4 paradas</small></h3><Paradas paradas={paradas.slice(7)} /></section>
+              <a className="link-etapa" href="#mapa">Ver percurso no mapa <span aria-hidden="true">↓</span></a>
             </div>
           </div>
         </section>
@@ -130,6 +131,10 @@ function App() {
           <h2 id="titulo-mapa">A rota no mapa</h2>
           <p>Percurso rodoviário de referência entre Campina Grande, Riachão do Bacamarte e Pocinhos. Selecione uma bandeira para conhecer o ponto.</p>
           <iframe loading="lazy" title="Mapa interativo da Rota São João" src={`${import.meta.env.BASE_URL}mapa/index.html`} />
+          <nav className="mapa-acoes" aria-label="Depois do mapa">
+            <a className="link-etapa" href="#roteiro">Rever dias e horários</a>
+            <a className="link-etapa" href="#contato">Como participar <span aria-hidden="true">↓</span></a>
+          </nav>
         </section>
         <section id="contato" className="convite" aria-labelledby="titulo-contato">
           <div className="convite__miolo">
