@@ -609,3 +609,7 @@ figcaption {
 .bandeirolas i:nth-child(3n) {background:var(--cor-ouro);}
 .programacao section > h3 small {font:600 .85rem Archivo,sans-serif; color:var(--cor-petroleo); margin-inline-start:8px; white-space:nowrap;}
 .dias label:has(:focus-visible) {outline:2px solid var(--cor-terracota); outline-offset:2px;}
+.mapa-rota {max-width:var(--largura);width:88%;margin:0 auto 64px}
+.mapa-rota h2 {font:700 clamp(34px,5vw,64px)/1 Fraunces,serif;margin:0}
+.mapa-rota p {line-height:1.6;max-width:68ch}
+.mapa-rota iframe {display:block;width:100%;height:clamp(365px,55vw,540px);border:1px solid var(--cor-fio);border-radius:var(--raio-foto)}

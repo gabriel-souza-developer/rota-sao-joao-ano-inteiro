@@ -41,6 +41,7 @@ const paradas = programacao.map(([horario, nome, cidade, descricao], indice) => 
 const linksPrincipais = [
   { href: '#inicio', titulo: 'Início' },
   { href: '#roteiro', titulo: 'Roteiros' },
+  { href: '#mapa', titulo: 'Mapa' },
   { href: '#contato', titulo: 'Contato' },
 ]
 
@@ -123,6 +124,11 @@ function App() {
           </div>
         </section>
 
+        <section id="mapa" className="mapa-rota" aria-labelledby="titulo-mapa">
+          <h2 id="titulo-mapa">A rota no mapa</h2>
+          <p>Percurso rodoviário de referência entre Campina Grande, Riachão do Bacamarte e Pocinhos. Selecione uma bandeira para conhecer o ponto.</p>
+          <iframe loading="lazy" title="Mapa interativo da Rota São João" src={`${import.meta.env.BASE_URL}mapa/index.html`} />
+        </section>
         <section id="contato" className="convite" aria-labelledby="titulo-contato">
           <div className="convite__miolo">
             <div className="convite__texto">

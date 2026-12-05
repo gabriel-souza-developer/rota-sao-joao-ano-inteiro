@@ -1,0 +1,17 @@
+<!doctype html><html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Mapa do percurso cultural</title><link rel="stylesheet" href="leaflet.css"><style>*{box-sizing:border-box}body{margin:0;font:16px system-ui;background:#f6edda;color:#4b1b1b}#mapa{height:clamp(270px,75vh,465px);background:#eee6d2}select{font:inherit;padding:6px;max-width:100%}label{display:block;padding:8px}.pino{background:#641f21;border:2px solid #ffe0a0;border-radius:50%;display:grid;place-items:center}.pino img{filter:brightness(0) invert(1)}.foto{display:block;width:150px;height:78px;object-fit:cover;margin:5px 0}.leaflet-popup-content{color:#4b1b1b}.leaflet-popup-content small{display:block}</style><label>Local no mapa <select id="local"><option value="">Trajeto completo</option></select></label><div id="mapa" aria-label="Mapa das três cidades"></div><script src="leaflet.js"></script><script src="trajeto.js"></script><script>
+const mapa=L.map('mapa',{scrollWheelZoom:false});
+L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'}).addTo(mapa);
+const linha=L.geoJSON(trajeto,{style:{color:'#873718',weight:5,opacity:.9}}).addTo(mapa);
+function enquadrar(){mapa.fitBounds(linha.getBounds(),{padding:[25,25]});}
+enquadrar();
+const seletor=document.querySelector('select');
+const pinos=locais.map((local,i)=>{
+ seletor.add(new Option(local.title,String(i)));
+ const caixa=document.createElement('div'),titulo=document.createElement('strong'),foto=document.createElement('img'),nota=document.createElement('small');
+ titulo.textContent=local.title;foto.src='../fotos/'+local.photo;foto.alt='Fotografia ilustrativa';foto.className='foto';nota.textContent=local.note+' · Foto ilustrativa';caixa.append(titulo,foto,nota);
+ const pino=L.marker(local.pos,{title:local.title,alt:local.title,icon:L.divIcon({className:'pino',html:'<img width="17" height="17" alt="" src="bandeira.svg">',iconSize:[28,28]})}).addTo(mapa).bindPopup(caixa);
+ pino.on('popupopen',()=>{seletor.value=String(i)});return pino;
+});
+seletor.onchange=()=>{if(seletor.value===''){mapa.closePopup();enquadrar();return;}const p=pinos[Number(seletor.value)];mapa.setView(p.getLatLng(),14);p.openPopup();};
+new ResizeObserver(()=>{mapa.invalidateSize();if(seletor.value==='')enquadrar()}).observe(document.querySelector('#mapa'));
+</script></html>
