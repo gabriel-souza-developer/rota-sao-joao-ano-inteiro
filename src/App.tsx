@@ -110,8 +110,8 @@ function App() {
               <div className="bandeirolas" aria-hidden="true">{[0, 1, 2, 3, 4].map(i => <i key={i} />)}</div>
               <h2 id="titulo-roteiro">Por dentro<br /><em>do roteiro.</em></h2>
               <p>Começamos no Parque do Povo. Pelo caminho, dançamos com os Tropeiros da Borborema, conhecemos o labirinto das artesãs do Grilo e provamos os sabores de Pocinhos.</p>
-              <fieldset className="dias"><legend>Escolha o dia do roteiro</legend>
-                {['Todos', 'Dia 1', 'Dia 2'].map((nome, i) => (
+              <fieldset className="dias"><legend>Período do roteiro</legend>
+                {['Roteiro completo', 'Dia 1', 'Dia 2'].map((nome, i) => (
                   <label key={nome}><input type="radio" name="dia" value={i} defaultChecked={i === 0} /> {nome}</label>
                 ))}
               </fieldset>
