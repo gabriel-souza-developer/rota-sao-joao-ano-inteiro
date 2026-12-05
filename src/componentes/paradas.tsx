@@ -1,0 +1,32 @@
+// Item Group, Item Media, Item Content e Badge adaptados da ObsidianUI (MIT).
+type Parada = {
+  horario: string
+  nome: string
+  cidade: string
+  descricao: string
+  ancora?: string
+  imagem: string
+}
+
+export function Paradas({ paradas }: { paradas: readonly Parada[] }) {
+  return (
+    <ol className="paradas" data-slot="item-group">
+      {paradas.map(({ horario, nome, cidade, descricao, ancora, imagem }) => (
+        <li key={nome} className="parada" data-slot="item" id={ancora}>
+          <div className="parada__info" data-slot="item-content">
+            <p className="parada__horario">
+              <span className="selo selo--horario" data-slot="badge">{horario}</span>
+              {cidade && <span>{cidade}</span>}
+            </p>
+            <h3 data-slot="item-title">{nome}</h3>
+            <p className="descricao" data-slot="item-description">{descricao}</p>
+          </div>
+          <figure className="parada__imagem" data-slot="item-media">
+            <img src={imagem} alt="" width="960" height="690" loading="lazy" />
+            <figcaption>Imagem ilustrativa</figcaption>
+          </figure>
+        </li>
+      ))}
+    </ol>
+  )
+}

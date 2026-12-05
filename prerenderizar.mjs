@@ -11,7 +11,7 @@
  *
  * Usa o detector de navegador incluído no próprio projeto.
  */
-import { readFileSync, writeFileSync } from "node:fs";
+import { copyFileSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { createServer } from "node:http";
 import { extname, join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -88,6 +88,8 @@ try {
     });
     // Com base relativa, o Vite resolve as imagens para a URL do servidor local.
     writeFileSync(join(dist, "index.html"), html.replaceAll(`http://127.0.0.1:${porta}/`, "./"));
+    mkdirSync(join(dist, "estudos"), { recursive: true });
+    copyFileSync(join(aqui, "estudos/wireframe.html"), join(dist, "estudos/wireframe.html"));
     console.log("Pré-renderizado: dist/index.html agora tem HTML real, legível sem JS.");
   }
 } finally {

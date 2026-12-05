@@ -1,9 +1,16 @@
 import { StrictMode } from 'react'
-import { createRoot } from 'react-dom/client'
+import { createRoot, hydrateRoot } from 'react-dom/client'
 import App from './App.tsx'
 
-createRoot(document.getElementById('root')!).render(
+const raiz = document.getElementById('root')!
+const pagina = (
   <StrictMode>
     <App />
-  </StrictMode>,
+  </StrictMode>
 )
+
+if (raiz.firstElementChild) {
+  hydrateRoot(raiz, pagina)
+} else {
+  createRoot(raiz).render(pagina)
+}

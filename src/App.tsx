@@ -1,8 +1,14 @@
-import { AcoesFlutuantes } from './componentes/acoes-flutuantes'
+import { useEffect, useState } from 'react'
+import { AcoesFlutuantes, IconeWhatsApp } from './componentes/acoes-flutuantes'
 import { whatsappRota } from './componentes/contato'
+import { DiscoverButton } from './componentes/discover-button'
+import { Navegacao } from './componentes/navegacao'
+import { Paradas } from './componentes/paradas'
+import { Rodape } from './componentes/rodape'
+import './componentes/border-beam.css'
 import './app.css'
 
-const paradas = [
+const programacao = [
   ['09h30 às 09h50', 'Pirâmide do Parque do Povo', 'Campina Grande', 'Começamos pelo Parque do Povo, onde conhecemos um pouco da história do São João de Campina Grande.'],
   ['10h às 12h', 'Tropeiros da Borborema', 'Campina Grande', 'Entre música e movimento, conhecemos os folguedos juninos e experimentamos seus passos em uma oficina.'],
   ['12h30 às 13h30', 'Casa do Severino', '', 'Uma pausa para almoçar e conhecer sabores da cozinha paraibana ao som do forró.'],
@@ -16,29 +22,130 @@ const paradas = [
   ['16h às 18h', 'Expressão Junina', 'Campina Grande', 'O encontro com a quadrilha encerra o percurso com dança e sabores da festa.'],
 ]
 
+const trechos = [
+  { inicio: 0, id: 'partida', titulo: 'Partida em Campina Grande' },
+  { inicio: 4, id: 'grilo', titulo: 'Passagem pelo Grilo' },
+  { inicio: 7, id: 'pocinhos', titulo: 'Pocinhos e retorno' },
+]
+
+const logo = `${import.meta.env.BASE_URL}logo.jpg`
+const fotos = `${import.meta.env.BASE_URL}fotos/`
+const paradas = programacao.map(([horario, nome, cidade, descricao], indice) => ({
+  horario,
+  nome,
+  cidade,
+  descricao,
+  ancora: trechos.find(trecho => trecho.inicio === indice)?.id,
+  imagem: `${fotos}parada-${String(indice + 1).padStart(2, '0')}.jpg`,
+}))
+const linksTrechos = trechos.map(({ id, titulo }) => ({ href: `#${id}`, titulo }))
+const linksPrincipais = [
+  { href: '#roteiro', titulo: 'O roteiro' },
+  { href: '#contato', titulo: 'Contato' },
+]
+
 function App() {
-  return <><a className="pular" href="#conteudo">Pular para o conteúdo</a><header className="cabecalho"><a className="marca" href="#inicio"><img src={`${import.meta.env.BASE_URL}logo.jpg`} alt="" width="52" height="52"/><span>ROTA SÃO JOÃO<br/><small>O ANO INTEIRO</small></span></a><nav aria-label="Navegação principal"><a href="#roteiro">O roteiro</a><a href="https://www.instagram.com/rotasaojoaooanointeiro/">Instagram ↗</a></nav></header><main id="inicio"><section className="hero" style={{ backgroundImage: `linear-gradient(90deg,rgba(41,18,14,.91),rgba(41,18,14,.55)),url(${import.meta.env.BASE_URL}fotos/bandeirinhas-ilustrativa.jpg)` }}><div className="hero__inner"><p className="eyebrow">PARAÍBA · CULTURA · TRADIÇÃO</p><h1>São João<br/><em>o ano inteiro.</em></h1><p className="chamada">Por trás da festa, uma cultura que vive o ano inteiro.</p><a className="botao" href="#roteiro">Ver paradas e horários <span aria-hidden="true">↓</span></a></div><div className="hero__base"><span>CAMPINA GRANDE &nbsp; · &nbsp; RIACHÃO DO BACAMARTE &nbsp; · &nbsp; POCINHOS</span><span>Imagem ilustrativa</span></div></section><section id="conteudo" className="introducao"><p className="eyebrow">UM CONVITE PARA CONHECER</p><h2>O São João acontece<br/><em>muito além da festa.</em></h2><p>Um roteiro para conhecer os lugares, as pessoas e as tradições que mantêm viva a cultura junina na Paraíba.</p></section><section id="roteiro" className="roteiro"><div className="roteiro__cabeca"><div><p className="eyebrow">O CAMINHO DA CULTURA</p><h2>Um roteiro.<br/><em>Muitas histórias.</em></h2></div><p>Do Parque do Povo ao artesanato de Pocinhos, vamos conhecer os bastidores, os sabores e as pessoas que fazem a festa acontecer.</p></div><ol className="paradas">{paradas.map(([hora,nome,cidade,descricao],i)=><li className="parada" key={nome}><span className="numero">{String(i+1).padStart(2,'0')}</span><div>{cidade && <p className="local">{cidade}</p>}<h3>{nome}</h3><p className="descricao">{descricao}</p></div><span className="hora">{hora}</span></li>)}</ol></section><section id="contato" className="convite">
-  <div>
-    <h2>Vamos conhecer<br/><em>essa rota?</em></h2>
-    <p>Se quiser saber mais sobre as oficinas, os encontros com as quadrilhas ou o percurso entre as cidades, fale com a gente pelo WhatsApp.</p>
-    <a className="botao" href={whatsappRota}>
-      Conversar pelo WhatsApp <span aria-hidden="true">↗</span>
-    </a>
-  </div>
-  <figure><img src={`${import.meta.env.BASE_URL}fotos/festa-ilustrativa.jpg`} alt="Celebração popular iluminada, imagem ilustrativa" width="1600" height="1067" loading="lazy"/><figcaption>Imagem ilustrativa</figcaption></figure></section></main><footer className="rodape">
-  <div className="rodape__marca">
-    <img src={`${import.meta.env.BASE_URL}logo.jpg`} alt="" width="60" height="60" loading="lazy"/>
-    <strong>Rota São João<br/>o Ano Inteiro</strong>
-  </div>
-  <nav aria-label="Navegação do rodapé">
-    <strong>Explore o percurso</strong>
-    <a href="#roteiro">Paradas e horários</a>
-    <a href="#inicio">Início da página</a>
-  </nav>
-  <div className="rodape__social">
-    <strong>Instagram da rota</strong>
-    <a href="https://www.instagram.com/rotasaojoaooanointeiro/">@rotasaojoaooanointeiro</a>
-  </div>
-  <p className="creditos">Imagens ilustrativas: <a href="https://unsplash.com/photos/colorful-paper-flags-over-walkway-Z2sPIUCLmKw">Eduardo Amorim</a> e <a href="https://unsplash.com/photos/people-gathered-at-a-vibrant-colorfully-lit-cultural-celebration-pY4BV9olyvE">Karla Vidal</a>, via Unsplash.</p></footer><AcoesFlutuantes /></>
+  const [ativo, setAtivo] = useState('#partida')
+
+  useEffect(() => {
+    const atualizar = () => {
+      let atual = '#partida'
+      for (const { id } of trechos) {
+        const elemento = document.getElementById(id)
+        if (elemento && elemento.getBoundingClientRect().top <= window.innerHeight * 0.45) {
+          atual = `#${id}`
+        }
+      }
+      setAtivo(atual)
+    }
+
+    atualizar()
+    window.addEventListener('scroll', atualizar, { passive: true })
+    window.addEventListener('resize', atualizar)
+    return () => {
+      window.removeEventListener('scroll', atualizar)
+      window.removeEventListener('resize', atualizar)
+    }
+  }, [])
+
+  return (
+    <>
+      <a className="pular" href="#conteudo">Pular para o conteúdo</a>
+      <header id="inicio" className="cabecalho">
+        <div className="cabecalho__miolo">
+          <a className="marca" href="#inicio">
+            <img src={logo} alt="" width="52" height="52" />
+            <span>Rota São João<br /><small>O Ano Inteiro</small></span>
+          </a>
+          <Navegacao rotulo="Navegação principal" links={linksPrincipais} className="navegacao-principal" />
+        </div>
+      </header>
+
+      <main id="conteudo" tabIndex={-1}>
+        <section className="cartaz" aria-labelledby="titulo-rota">
+          <div className="cartaz__miolo">
+            <div className="cartaz__texto">
+              <p className="selo selo--cartaz" data-slot="badge">Roteiro cultural na Paraíba</p>
+              <h1 id="titulo-rota">São João<br /><em>o ano inteiro.</em></h1>
+              <p className="cartaz__frase">Por trás da festa, uma cultura que vive o ano inteiro.</p>
+              <DiscoverButton
+                href="#roteiro"
+                label="Ver paradas e horários"
+                icon={
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+                    <path d="M12 5v14m-6-6 6 6 6-6" />
+                  </svg>
+                }
+              />
+            </div>
+
+            <figure className="cartaz__foto">
+              <img src={`${fotos}bandeirinhas-ilustrativa.jpg`} width="1600" height="1067" alt="Bandeirinhas coloridas enfeitam uma rua" fetchPriority="high" />
+              <figcaption>Imagem ilustrativa</figcaption>
+            </figure>
+          </div>
+
+          <ul className="cartaz__cidades" aria-label="Cidades da rota">
+            <li>Campina Grande</li>
+            <li>Riachão do Bacamarte</li>
+            <li>Pocinhos</li>
+          </ul>
+        </section>
+
+        <section id="roteiro" className="guia" aria-labelledby="titulo-roteiro">
+          <div className="guia__miolo">
+            <div className="guia__abertura">
+              <h2 id="titulo-roteiro">Por dentro<br /><em>do roteiro.</em></h2>
+              <p>Começamos no Parque do Povo. Pelo caminho, dançamos com os Tropeiros da Borborema, conhecemos o labirinto das artesãs do Grilo e provamos os sabores de Pocinhos.</p>
+              <Navegacao rotulo="Trechos do percurso" links={linksTrechos} ativo={ativo} className="indice" />
+            </div>
+            <Paradas paradas={paradas} />
+          </div>
+        </section>
+
+        <section id="contato" className="convite" aria-labelledby="titulo-contato">
+          <div className="convite__miolo">
+            <div className="convite__texto">
+              <h2 id="titulo-contato">Vamos conhecer<br /><em>essa rota?</em></h2>
+              <p>Se quiser saber mais sobre as oficinas, os encontros com as quadrilhas ou o percurso entre as cidades, fale com a gente pelo WhatsApp.</p>
+              {whatsappRota && (
+                <span data-beam="">
+                  <DiscoverButton href={whatsappRota} label="Conversar pelo WhatsApp" icon={<IconeWhatsApp />} />
+                </span>
+              )}
+            </div>
+            <figure className="convite__foto">
+              <img src={`${fotos}festa-ilustrativa.jpg`} alt="Celebração popular iluminada" width="1600" height="1067" loading="lazy" />
+              <figcaption>Imagem ilustrativa</figcaption>
+            </figure>
+          </div>
+        </section>
+      </main>
+
+      <Rodape logo={logo} />
+      <AcoesFlutuantes />
+    </>
+  )
 }
+
 export default App

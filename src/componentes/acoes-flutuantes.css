@@ -113,7 +113,19 @@
   .zap-flutuante {
     animation: none;
   }
-  .topo-flutuante {
-    transition: opacity 1ms, visibility 1ms;
+  .zap-flutuante__texto {
+    transition: none;
   }
+  .topo-flutuante {
+    transition: none;
+  }
+}
+
+.acoes-flutuantes {
+  --flutuante-acento: var(--cor-petroleo);
+  --flutuante-acento-escuro: var(--cor-petroleo-escuro);
+  --flutuante-sobre-acento: var(--cor-creme);
+  --flutuante-superficie: var(--cor-ouro);
+  --flutuante-tinta: var(--cor-vinho);
+  --flutuante-fio: var(--cor-vinho);
 }

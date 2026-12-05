@@ -1,0 +1,43 @@
+/* Máscara e gradiente da variante rotate do Border Beam, Libraries.dev (MIT). */
+@property --beam-angle {
+  syntax: '<angle>';
+  initial-value: 0deg;
+  inherits: false;
+}
+
+[data-beam] {
+  position: relative;
+  display: inline-flex;
+  max-width: 100%;
+  border-radius: var(--raio-pilula);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  [data-beam]::after {
+    position: absolute;
+    z-index: 2;
+    inset: -3px;
+    padding: 2px;
+    border-radius: inherit;
+    background: conic-gradient(from var(--beam-angle), transparent 58%, var(--cor-ouro) 77%, var(--cor-ouro-claro) 87%, transparent 98%);
+    mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    mask-composite: exclude;
+    opacity: 0;
+    pointer-events: none;
+    content: '';
+  }
+
+  [data-beam]:is(:hover, :focus-within)::after {
+    animation: beam-spin 760ms ease-out both;
+  }
+}
+
+@keyframes beam-spin {
+  0% { opacity: 0; }
+  20% { opacity: 0.9; }
+  75% { opacity: 0.9; }
+  100% {
+    --beam-angle: 360deg;
+    opacity: 0;
+  }
+}
