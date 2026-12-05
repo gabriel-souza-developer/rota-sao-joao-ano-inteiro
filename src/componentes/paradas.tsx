@@ -23,7 +23,7 @@ export function Paradas({ paradas }: { paradas: readonly Parada[] }) {
           </div>
           <figure className="parada__imagem" data-slot="item-media">
             <img src={imagem} alt="" width="960" height="690" loading="lazy" />
-            <figcaption>Imagem ilustrativa</figcaption>
+            
           </figure>
         </li>
       ))}

@@ -585,3 +585,20 @@ figcaption {
 @media (max-width: 760px) {
   .rodape__miolo, .rodape__grupos { grid-template-columns: minmax(0, 1fr); }
 }
+
+.menu-celular {display:none; position:relative;}
+.dias {border:0; padding:0; margin:24px 0 0;}
+.dias legend {font-weight:700; margin-bottom:8px;}
+.dias label, .menu-celular summary {display:inline-flex; align-items:center; min-height:44px; padding:0 10px; cursor:pointer; border:1px solid var(--cor-fio); border-radius:var(--raio-pilula);}
+.dias input {accent-color:var(--cor-vinho);}
+.dias label:has(:checked) {background:var(--cor-ouro-claro);}
+.guia:has(input[value="1"]:checked) .dia-dois,
+.guia:has(input[value="2"]:checked) .dia-um {display:none;}
+.programacao section > h3 {font:700 2rem Fraunces,serif; margin:0 0 16px;}
+.programacao section + section {margin-top:32px;}
+@media(max-width:760px){
+  .cabecalho .navegacao-principal {display:none;}
+  .menu-celular {display:block;}
+  .menu-celular nav {position:absolute; z-index:20; right:0; top:100%; min-width:155px; padding:10px 16px; background:var(--cor-creme); border:1px solid var(--cor-fio);}
+  .menu-celular ul {flex-direction:column;}
+}

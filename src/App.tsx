@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useRef } from 'react'
 import { AcoesFlutuantes, IconeWhatsApp } from './componentes/acoes-flutuantes'
 import { whatsappRota } from './componentes/contato'
 import { DiscoverButton } from './componentes/discover-button'
@@ -38,35 +38,14 @@ const paradas = programacao.map(([horario, nome, cidade, descricao], indice) => 
   ancora: trechos.find(trecho => trecho.inicio === indice)?.id,
   imagem: `${fotos}parada-${String(indice + 1).padStart(2, '0')}.jpg`,
 }))
-const linksTrechos = trechos.map(({ id, titulo }) => ({ href: `#${id}`, titulo }))
 const linksPrincipais = [
-  { href: '#roteiro', titulo: 'O roteiro' },
+  { href: '#inicio', titulo: 'Início' },
+  { href: '#roteiro', titulo: 'Roteiros' },
   { href: '#contato', titulo: 'Contato' },
 ]
 
 function App() {
-  const [ativo, setAtivo] = useState('#partida')
-
-  useEffect(() => {
-    const atualizar = () => {
-      let atual = '#partida'
-      for (const { id } of trechos) {
-        const elemento = document.getElementById(id)
-        if (elemento && elemento.getBoundingClientRect().top <= window.innerHeight * 0.45) {
-          atual = `#${id}`
-        }
-      }
-      setAtivo(atual)
-    }
-
-    atualizar()
-    window.addEventListener('scroll', atualizar, { passive: true })
-    window.addEventListener('resize', atualizar)
-    return () => {
-      window.removeEventListener('scroll', atualizar)
-      window.removeEventListener('resize', atualizar)
-    }
-  }, [])
+  const menu = useRef<HTMLDetailsElement>(null)
 
   return (
     <>
@@ -78,6 +57,19 @@ function App() {
             <span>Rota São João<br /><small>O Ano Inteiro</small></span>
           </a>
           <Navegacao rotulo="Navegação principal" links={linksPrincipais} className="navegacao-principal" />
+          <details className="menu-celular" ref={menu} onKeyDown={evento => {
+            if (evento.key === 'Escape' && menu.current) {
+              menu.current.open = false
+              menu.current.querySelector('summary')?.focus()
+            }
+          }}>
+            <summary>☰ Menu</summary>
+            <div onClick={evento => {
+              if ((evento.target as Element).closest('a') && menu.current) menu.current.open = false
+            }}>
+              <Navegacao rotulo="Menu principal" links={linksPrincipais} />
+            </div>
+          </details>
         </div>
       </header>
 
@@ -90,7 +82,7 @@ function App() {
               <p className="cartaz__frase">Por trás da festa, uma cultura que vive o ano inteiro.</p>
               <DiscoverButton
                 href="#roteiro"
-                label="Ver paradas e horários"
+                label="Explorar Roteiros"
                 icon={
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
                     <path d="M12 5v14m-6-6 6 6 6-6" />
@@ -101,7 +93,7 @@ function App() {
 
             <figure className="cartaz__foto">
               <img src={`${fotos}bandeirinhas-ilustrativa.jpg`} width="1600" height="1067" alt="Bandeirinhas coloridas enfeitam uma rua" fetchPriority="high" />
-              <figcaption>Imagem ilustrativa</figcaption>
+              
             </figure>
           </div>
 
@@ -117,9 +109,16 @@ function App() {
             <div className="guia__abertura">
               <h2 id="titulo-roteiro">Por dentro<br /><em>do roteiro.</em></h2>
               <p>Começamos no Parque do Povo. Pelo caminho, dançamos com os Tropeiros da Borborema, conhecemos o labirinto das artesãs do Grilo e provamos os sabores de Pocinhos.</p>
-              <Navegacao rotulo="Trechos do percurso" links={linksTrechos} ativo={ativo} className="indice" />
+              <fieldset className="dias"><legend>Escolha o dia do roteiro</legend>
+                {['Todos', 'Dia 1', 'Dia 2'].map((nome, i) => (
+                  <label key={nome}><input type="radio" name="dia" value={i} defaultChecked={i === 0} /> {nome}</label>
+                ))}
+              </fieldset>
             </div>
-            <Paradas paradas={paradas} />
+            <div className="programacao">
+              <section className="dia-um"><h3>Dia 1</h3><Paradas paradas={paradas.slice(0, 7)} /></section>
+              <section className="dia-dois"><h3>Dia 2</h3><Paradas paradas={paradas.slice(7)} /></section>
+            </div>
           </div>
         </section>
 
@@ -136,7 +135,7 @@ function App() {
             </div>
             <figure className="convite__foto">
               <img src={`${fotos}festa-ilustrativa.jpg`} alt="Celebração popular iluminada" width="1600" height="1067" loading="lazy" />
-              <figcaption>Imagem ilustrativa</figcaption>
+              
             </figure>
           </div>
         </section>
