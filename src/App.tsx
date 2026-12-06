@@ -210,7 +210,7 @@ function App() {
         <section id="mapa" className="mapa-rota" aria-labelledby="titulo-mapa">
           <h2 id="titulo-mapa">A rota no mapa</h2>
           <p>O percurso rodoviário liga as paradas na ordem do roteiro. Algumas localizações são aproximadas; confirme os endereços antes da viagem.</p>
-          <iframe loading="lazy" title="Mapa interativo da Rota São João" src={`${import.meta.env.BASE_URL}mapa/index.html?v=6`} />
+          <iframe loading="lazy" title="Mapa interativo da Rota São João" src={`${import.meta.env.BASE_URL}mapa/index.html?v=7`} />
           <nav className="mapa-acoes" aria-label="Depois do mapa">
             <a className="link-etapa" href="#roteiro">Rever dias e horários</a>
             <a className="link-etapa" href="#contato">Como participar <span aria-hidden="true">↓</span></a>
