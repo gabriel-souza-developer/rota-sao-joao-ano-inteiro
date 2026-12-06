@@ -412,6 +412,13 @@ figcaption {
   border-radius: var(--raio-foto);
 }
 
+.convite__foto img {
+  position: static;
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
 .rodape {
   padding-block: 48px 30px;
   background: var(--cor-rodape);
