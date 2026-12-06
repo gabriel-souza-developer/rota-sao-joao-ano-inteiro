@@ -363,6 +363,14 @@ figcaption {
   line-height: 1.6;
 }
 
+.parada__parceiro {
+  display: inline-block;
+  margin-top: 12px;
+  color: inherit;
+  font-weight: 700;
+  text-underline-offset: 4px;
+}
+
 .parada__imagem {
   position: relative;
   min-width: 0;

@@ -30,13 +30,31 @@ const trechos = [
 
 const logo = `${import.meta.env.BASE_URL}logo.jpg`
 const fotos = `${import.meta.env.BASE_URL}fotos/`
+const imagensParadas: Record<number, string> = {
+  0: 'parada-01-piramide-parque-do-povo.webp',
+  2: 'parada-03-casa-do-severino.jpg',
+  3: 'parada-04-hotel-mais-1.jpg',
+  4: 'parada-05-comunidade-quilombola-do-grilo.jpg',
+  6: 'parada-07-bodega-do-seu-regi.jpg',
+  8: 'parada-09-casa-de-barro.jpg',
+  9: 'parada-10-museu-digital-do-sesi.jpg',
+}
+const parceiros: Record<number, string> = {
+  2: 'casadoseverinopb',
+  3: 'hotelmais1',
+  5: 'fabricajunina',
+  6: 'budegadoseuregi',
+  8: 'casadebarropocinhos',
+  9: 'sesimuseudigital',
+}
 const paradas = programacao.map(([horario, nome, cidade, descricao], indice) => ({
   horario,
   nome,
   cidade,
   descricao,
   ancora: trechos.find(trecho => trecho.inicio === indice)?.id,
-  imagem: `${fotos}parada-${String(indice + 1).padStart(2, '0')}.jpg`,
+  imagem: `${fotos}${imagensParadas[indice] ?? `parada-${String(indice + 1).padStart(2, '0')}.jpg`}`,
+  parceiro: parceiros[indice],
 }))
 const linksPrincipais = [
   { href: '#inicio', titulo: 'Início' },
@@ -148,7 +166,7 @@ function App() {
               )}
             </div>
             <figure className="convite__foto">
-              <img src={`${fotos}festa-ilustrativa.jpg`} alt="Celebração popular iluminada" width="1600" height="1067" loading="lazy" />
+              <img src={`${fotos}rota-sao-joao-encerramento.jpg`} alt="Rota São João o Ano Inteiro" width="1600" height="1067" loading="lazy" />
               
             </figure>
           </div>
