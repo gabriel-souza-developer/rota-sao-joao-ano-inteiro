@@ -495,11 +495,37 @@ figcaption {
 .creditos a { font-size: inherit; }
 .creditos__desenvolvedor { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; }
 
+.mapa-rota h2::before {
+  content: '';
+  display: block;
+  width: 36px;
+  height: 36px;
+  margin-bottom: 12px;
+  background: url('../public/icones/estrela-junina.svg') center / contain no-repeat;
+}
+
+.convite__texto::before {
+  content: '';
+  display: block;
+  width: 48px;
+  height: 48px;
+  margin-bottom: 10px;
+  background: url('../public/icones/sanfona-junina.svg') center / contain no-repeat;
+}
+
 @media (prefers-reduced-motion: no-preference) {
   .cartaz__texto { animation: entrada-cartaz 560ms ease-out both; }
+  .cabecalho__miolo { animation: entrada-cartaz 500ms ease-out both; }
+  .cartaz__foto { animation: entrada-foto 800ms ease-out both; }
+  .faixa-percurso { animation: entrada-cartaz 650ms 100ms ease-out both; }
   .indice a::before { transition: opacity var(--duracao-indice) ease; }
 
   @supports (animation-timeline: view()) {
+    .parada__imagem img {
+      animation: entrada-foto linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 45%;
+    }
     /* Entrada curta da seção baseada no Motion Footer de Hossain Jahed, 21st.dev. */
     .rodape__miolo {
       animation: entrada-cartaz linear both;
@@ -512,6 +538,11 @@ figcaption {
 @keyframes entrada-cartaz {
   from { transform: translateY(10px); }
   to { transform: translateY(0); }
+}
+
+@keyframes entrada-foto {
+  from { opacity: .65; }
+  to { opacity: 1; }
 }
 
 @media (max-width: 760px) {

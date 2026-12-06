@@ -9,17 +9,17 @@ import './componentes/border-beam.css'
 import './app.css'
 
 const programacao = [
-  ['09h30 às 09h50', 'Pirâmide do Parque do Povo', 'Campina Grande', 'Começamos pelo Parque do Povo, onde conhecemos um pouco da história do São João de Campina Grande.'],
-  ['10h às 12h', 'Tropeiros da Borborema', 'Campina Grande', 'Entre música e movimento, conhecemos os folguedos juninos e experimentamos seus passos em uma oficina.'],
+  ['09h30 às 09h50', 'Pirâmide do Parque do Povo', 'Campina Grande', 'No Parque do Povo, conhecemos um pouco da história do São João de Campina Grande.'],
+  ['10h às 12h', 'Tropeiros da Borborema', 'Campina Grande', 'Conhecemos os folguedos juninos e experimentamos seus passos em uma oficina.'],
   ['12h30 às 13h30', 'Casa do Severino', '', 'Uma pausa para almoçar e conhecer sabores da cozinha paraibana ao som do forró.'],
   ['13h45 às 15h', 'Hotel Mais 1', '', 'O roteiro inclui uma pausa para check-in e descanso.'],
-  ['15h às 18h', 'Comunidade Quilombola do Grilo', 'Riachão do Bacamarte', 'Conhecemos a comunidade, o artesanato em labirinto e expressões da sua cultura.'],
-  ['19h às 20h', 'Fábrica Junina Moleka 100 Vergonha', '', 'Descobrimos os bastidores dos espetáculos, dos figurinos e adereços à preparação da quadrilha.'],
-  ['20h30 às 21h30', 'Bodega do Seu Regi', '', 'A mesa reúne sabores regionais para uma pausa no percurso.'],
+  ['15h às 18h', 'Comunidade Quilombola do Grilo', 'Riachão do Bacamarte', 'Conhecemos a comunidade, o artesanato em labirinto e outras expressões de sua cultura.'],
+  ['19h às 20h', 'Fábrica Junina Moleka 100 Vergonha', '', 'Conhecemos os bastidores dos espetáculos, dos figurinos e adereços à preparação da quadrilha.'],
+  ['20h30 às 21h30', 'Bodega do Seu Regi', '', 'Uma pausa no percurso para conhecer sabores regionais.'],
   ['09h às 11h30', 'Centro de Artesanato', 'Pocinhos', 'Conhecemos o trabalho dos artesãos e participamos de uma oficina de acessórios juninos.'],
-  ['11h30 às 13h30', 'Casa de Barro', 'Pocinhos', 'Uma parada para experimentar a culinária regional e a música do forró pé de serra.'],
+  ['11h30 às 13h30', 'Casa de Barro', 'Pocinhos', 'Uma parada para saborear a culinária regional e ouvir forró pé de serra.'],
   ['14h30 às 15h30', 'Museu Digital do SESI', 'Campina Grande', 'Uma visita para conhecer a história de Campina Grande por meio de experiências digitais.'],
-  ['16h às 18h', 'Expressão Junina', 'Campina Grande', 'O encontro com a quadrilha encerra o percurso com dança e sabores da festa.'],
+  ['16h às 18h', 'Expressão Junina', 'Campina Grande', 'O percurso termina com um encontro com a quadrilha, entre dança e sabores da festa.'],
 ]
 
 const trechos = [
@@ -60,7 +60,7 @@ const paradas = programacao.map(([horario, nome, cidade, descricao], indice) => 
 }))
 const linksPrincipais = [
   { href: '#inicio', titulo: 'Início' },
-  { href: '#roteiro', titulo: 'Roteiros' },
+  { href: '#roteiro', titulo: 'Roteiro' },
   { href: '#mapa', titulo: 'Mapa' },
   { href: '#contato', titulo: 'Contato' },
 ]
@@ -103,7 +103,7 @@ function App() {
               <p className="cartaz__frase">Por trás da festa, uma cultura que vive o ano inteiro.</p>
               <DiscoverButton
                 href="#roteiro"
-                label="Explorar Roteiros"
+                label="Conhecer o roteiro"
                 icon={
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
                     <path d="M12 5v14m-6-6 6 6 6-6" />
@@ -132,7 +132,7 @@ function App() {
             <div className="guia__abertura">
               <div className="bandeirolas" aria-hidden="true">{[0, 1, 2, 3, 4].map(i => <i key={i} />)}</div>
               <h2 id="titulo-roteiro">Por dentro<br /><em>do roteiro.</em></h2>
-              <p>Começamos no Parque do Povo. Pelo caminho, dançamos com os Tropeiros da Borborema, conhecemos o labirinto das artesãs do Grilo e provamos os sabores de Pocinhos.</p>
+              <p>O caminho começa no Parque do Povo e passa pela dança dos Tropeiros da Borborema, pelo labirinto das artesãs do Grilo e pela culinária de Pocinhos.</p>
               <fieldset className="dias"><legend>Período do roteiro</legend>
                 {['Roteiro completo', 'Dia 1', 'Dia 2'].map((nome, i) => (
                   <label key={nome}><input type="radio" name="dia" value={i} defaultChecked={i === 0} /> {nome}</label>
