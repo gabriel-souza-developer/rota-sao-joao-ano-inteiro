@@ -515,20 +515,6 @@ figcaption {
   background: url('../public/icones/sanfona-junina.svg') center / contain no-repeat;
 }
 
-.programacao section > h3::before {
-  content: '';
-  display: inline-block;
-  width: 34px;
-  height: 34px;
-  margin-inline-end: 10px;
-  vertical-align: middle;
-  background: url('../public/icones/fogueira-junina.svg') center / contain no-repeat;
-}
-
-.programacao .dia-dois > h3::before {
-  background-image: url('../public/icones/chapeu-junino.svg');
-}
-
 @media (prefers-reduced-motion: no-preference) {
   .cartaz__texto { animation: entrada-cartaz 560ms ease-out both; }
   .cabecalho__miolo { animation: entrada-cartaz 500ms ease-out both; }
