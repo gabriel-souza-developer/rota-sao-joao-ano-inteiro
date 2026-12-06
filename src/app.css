@@ -94,8 +94,8 @@ a:focus-visible {
 .rodape__marca img { border-radius: 50%; }
 
 .marca small {
-  font-size: 0.65rem;
-  letter-spacing: 0.12em;
+  font-size: inherit;
+  letter-spacing: inherit;
 }
 
 [data-slot="navigation-menu-list"] {
@@ -526,24 +526,23 @@ figcaption {
   background: url('../public/icones/triangulo-forro.svg') center / contain no-repeat;
 }
 
-.rodape__marca::after {
-  content: '';
-  display: block;
-  flex: none;
-  width: 34px;
-  height: 34px;
-  margin-inline-start: 8px;
-  background: url('../public/icones/piramide-parque-do-povo.svg') center / contain no-repeat;
-}
-
 @media (prefers-reduced-motion: no-preference) {
   .cartaz__texto { animation: entrada-cartaz 560ms ease-out both; }
   .cabecalho__miolo { animation: entrada-cartaz 500ms ease-out both; }
   .cartaz__foto { animation: entrada-foto 800ms ease-out both; }
   .faixa-percurso { animation: entrada-cartaz 650ms 100ms ease-out both; }
   .indice a::before { transition: opacity var(--duracao-indice) ease; }
+  .parada__imagem img { transition: transform 350ms ease; }
+  .parada:hover .parada__imagem img { transform: scale(1.025); }
+  .parada__parceiro, .link-etapa { transition: color 180ms ease; }
+  .parada__parceiro:hover, .link-etapa:hover { color: var(--cor-terracota); }
 
   @supports (animation-timeline: view()) {
+    .parada__info, .mapa-rota h2, .mapa-rota > p, .convite__texto {
+      animation: entrada-secao linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 45%;
+    }
     .parada__imagem img {
       animation: entrada-foto linear both;
       animation-timeline: view();
@@ -566,6 +565,11 @@ figcaption {
 @keyframes entrada-foto {
   from { opacity: .65; }
   to { opacity: 1; }
+}
+
+@keyframes entrada-secao {
+  from { opacity: .75; transform: translateY(14px); }
+  to { opacity: 1; transform: translateY(0); }
 }
 
 @media (max-width: 760px) {
@@ -592,9 +596,46 @@ figcaption {
   }
 
   .parada {
+    position: relative;
     grid-template-columns: minmax(0, 1fr);
     gap: 14px;
-    padding-inline-end: 40px;
+    padding-inline: 24px 0;
+  }
+
+  .paradas {
+    border-top: 0;
+    border-inline-start: 2px solid var(--cor-fio);
+    margin-inline-start: 5px;
+  }
+
+  .parada::before {
+    content: '';
+    position: absolute;
+    top: 32px;
+    left: -7px;
+    width: 12px;
+    height: 12px;
+    border: 2px solid var(--cor-terracota);
+    border-radius: 50%;
+    background: var(--cor-creme);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+      .parada::after {
+        content: '';
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        left: -2px;
+        width: 2px;
+        background: var(--cor-terracota);
+        transform-origin: top;
+        animation: progresso-parada linear both;
+        animation-timeline: view();
+        animation-range: entry 10% exit 70%;
+      }
+    }
   }
 
   .convite__texto { padding-inline-end: 40px; }
@@ -610,6 +651,11 @@ figcaption {
 
   .rodape__miolo { flex-direction: column; }
   .rodape__grupos { grid-template-columns: minmax(0, 1fr); }
+}
+
+@keyframes progresso-parada {
+  from { transform: scaleY(0); }
+  to { transform: scaleY(1); }
 }
 
 @media (max-width: 390px) {
