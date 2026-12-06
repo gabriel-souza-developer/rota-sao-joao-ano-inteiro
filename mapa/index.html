@@ -1,15 +1,23 @@
-<!doctype html><html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Mapa do percurso cultural</title><link rel="stylesheet" href="leaflet.css"><style>*{box-sizing:border-box}body{margin:0;font:16px system-ui;background:#f6edda;color:#4b1b1b}#mapa{height:clamp(270px,75vh,465px);background:#eee6d2}select{font:inherit;padding:6px;max-width:100%}label{display:block;padding:8px}.pino{background:#641f21;border:2px solid #ffe0a0;border-radius:50%;display:grid;place-items:center}.pino img{filter:brightness(0) invert(1)}.foto{display:block;width:150px;height:78px;object-fit:cover;margin:5px 0}.leaflet-popup-content{color:#4b1b1b}.leaflet-popup-content small{display:block}
+<!doctype html><html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Mapa do percurso cultural</title><link rel="stylesheet" href="leaflet.css"><style>*{box-sizing:border-box}body{margin:0;font:16px system-ui;background:#f6edda;color:#4b1b1b}#mapa{height:clamp(270px,75vh,465px);background:#eee6d2}.pino{background:#641f21;border:2px solid #ffe0a0;border-radius:50%;display:grid;place-items:center}.pino img{filter:brightness(0) invert(1)}.foto{display:block;width:150px;height:78px;object-fit:cover;margin:5px 0}.leaflet-popup-content{color:#4b1b1b}.leaflet-popup-content small{display:block}
 html,body{height:100%;margin:0}
 body{display:flex;flex-direction:column}
 #mapa{height:auto;flex:1;min-height:0}
-label{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:10px 14px;border-bottom:1px solid #bda991;font-size:.9rem;font-weight:650}
-select{appearance:none;max-width:100%;min-height:44px;padding:8px 36px 8px 14px;border:1px solid #bda991;border-radius:10px;color:#4b1b1b;background:#fff7e8 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='10' viewBox='0 0 14 10'%3E%3Cpath d='m2 2 5 5 5-5' fill='none' stroke='%234b1b1b' stroke-width='2'/%3E%3C/svg%3E") right 12px center/14px no-repeat;cursor:pointer}
-select:focus-visible{outline:2px solid #873718;outline-offset:2px}
+.seletor{position:relative;z-index:1100;display:flex;align-items:center;gap:12px;padding:10px 14px;border-bottom:1px solid #bda991;font-size:.9rem;font-weight:650}
+.seletor details{position:relative;min-width:min(280px,100%);max-width:100%}
+.seletor summary{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:44px;padding:8px 14px;border:1px solid #bda991;border-radius:10px;color:#4b1b1b;background:#fff7e8;cursor:pointer;list-style:none}
+.seletor summary::-webkit-details-marker{display:none}
+.seletor summary::after{content:'';width:9px;height:9px;flex:none;border-right:2px solid;border-bottom:2px solid;transform:rotate(45deg) translateY(-2px)}
+.seletor details[open] summary::after{transform:rotate(225deg) translate(-2px,-2px)}
+.seletor__opcoes{position:absolute;top:calc(100% + 6px);left:0;right:0;max-height:min(280px,55vh);overflow-y:auto;padding:6px;margin:0;list-style:none;background:#fff7e8;border:1px solid #bda991;border-radius:10px;box-shadow:0 8px 24px #4b1b1b26}
+.seletor__opcoes button{display:block;width:100%;min-height:40px;padding:9px 11px;border:0;border-radius:6px;background:transparent;color:#4b1b1b;font:inherit;text-align:left;cursor:pointer}
+.seletor__opcoes button:hover,.seletor__opcoes button:focus-visible{background:#f3e2bc}
+.seletor__opcoes button[aria-current="true"]{background:#e4ebdd;color:#10373c;font-weight:750}
+.seletor summary:focus-visible,.seletor__opcoes button:focus-visible{outline:2px solid #873718;outline-offset:2px}
 .leaflet-popup-content-wrapper{border-radius:12px;background:#fff7e8}
 .leaflet-popup-tip{background:#fff7e8}
 .foto{border-radius:6px}
-@media(max-width:460px){label{display:grid;gap:5px}select{width:100%}}
-</style><label>Local no mapa <select id="local"><option value="">Trajeto completo</option></select></label><div id="detalhe" hidden style="padding:8px 14px" aria-live="polite"></div><div id="mapa" aria-label="Mapa das paradas do roteiro"></div><script src="leaflet.js"></script><script src="trajeto.js?v=3"></script><script src="percurso.js?v=1"></script><script>
+@media(max-width:460px){.seletor{display:grid;gap:5px}.seletor details{width:100%;min-width:0}}
+</style><div class="seletor"><span id="rotulo-local">Local no mapa</span><details id="local"><summary aria-labelledby="rotulo-local local-atual"><span id="local-atual">Trajeto completo</span></summary><ul class="seletor__opcoes" aria-label="Escolha uma parada"></ul></details></div><div id="detalhe" hidden style="padding:8px 14px" aria-live="polite"></div><div id="mapa" aria-label="Mapa das paradas do roteiro"></div><script src="leaflet.js"></script><script src="trajeto.js?v=3"></script><script src="percurso.js?v=1"></script><script>
 const mapa=L.map('mapa',{scrollWheelZoom:false});
 const areaMapa=document.querySelector('#mapa');
 areaMapa.addEventListener('click',()=>mapa.scrollWheelZoom.enable());
@@ -18,15 +26,21 @@ L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribu
 const linha=L.geoJSON(percurso,{style:{color:'#873718',weight:5,opacity:.9}}).addTo(mapa);
 function enquadrar(){const limites=linha.getBounds();locais.forEach(local=>{if(local.pos)limites.extend(local.pos)});mapa.fitBounds(limites,{padding:[25,25]});}
 enquadrar();
-const seletor=document.querySelector('select'),detalhe=document.querySelector('#detalhe');
+const seletor=document.querySelector('#local'),opcoes=document.querySelector('.seletor__opcoes'),atual=document.querySelector('#local-atual'),detalhe=document.querySelector('#detalhe');
+let selecionado='';
+function adicionarOpcao(titulo,valor){const item=document.createElement('li'),botao=document.createElement('button');botao.type='button';botao.textContent=titulo;botao.dataset.valor=valor;botao.setAttribute('aria-current',String(valor===selecionado));botao.addEventListener('click',()=>selecionar(valor));item.append(botao);opcoes.append(item)}
+function atualizarSelecao(valor){selecionado=valor;atual.textContent=valor===''?'Trajeto completo':locais[Number(valor)].title;opcoes.querySelectorAll('button').forEach(botao=>botao.setAttribute('aria-current',String(botao.dataset.valor===valor)))}
+adicionarOpcao('Trajeto completo','');
 const pinos=locais.map((local,i)=>{
- seletor.add(new Option(local.title,String(i)));
+ adicionarOpcao(local.title,String(i));
  const caixa=document.createElement('div'),titulo=document.createElement('strong'),foto=document.createElement('img'),nota=document.createElement('small');
  titulo.textContent=local.title;foto.src='../fotos/'+local.photo;foto.alt='';foto.className='foto';nota.textContent=local.note;caixa.append(titulo,foto,nota);
  if(!local.pos)return {caixa};
  const pino=L.marker(local.pos,{title:local.title,alt:local.title,icon:L.divIcon({className:'pino',html:'<img width="17" height="17" alt="" src="bandeira.svg">',iconSize:[28,28]})}).addTo(mapa).bindPopup(caixa);
- pino.on('popupopen',()=>{detalhe.hidden=true;seletor.value=String(i)});return pino;
+ pino.on('popupopen',()=>{detalhe.hidden=true;atualizarSelecao(String(i))});return pino;
 });
-seletor.onchange=()=>{detalhe.hidden=true;if(seletor.value===''){mapa.closePopup();enquadrar();return;}const p=pinos[Number(seletor.value)];if(p.caixa){mapa.closePopup();detalhe.replaceChildren(p.caixa);detalhe.hidden=false;return;}mapa.setView(p.getLatLng(),14);p.openPopup();};
-new ResizeObserver(()=>{mapa.invalidateSize();if(seletor.value==='')enquadrar()}).observe(document.querySelector('#mapa'));
+function selecionar(valor){atualizarSelecao(valor);seletor.open=false;detalhe.hidden=true;if(valor===''){mapa.closePopup();enquadrar();return;}const p=pinos[Number(valor)];if(p.caixa){mapa.closePopup();detalhe.replaceChildren(p.caixa);detalhe.hidden=false;return;}mapa.setView(p.getLatLng(),14);p.openPopup()}
+document.addEventListener('click',evento=>{if(!seletor.contains(evento.target))seletor.open=false});
+seletor.addEventListener('keydown',evento=>{if(evento.key==='Escape'&&seletor.open){seletor.open=false;seletor.querySelector('summary').focus()}});
+new ResizeObserver(()=>{mapa.invalidateSize();if(selecionado==='')enquadrar()}).observe(document.querySelector('#mapa'));
 </script></html>
