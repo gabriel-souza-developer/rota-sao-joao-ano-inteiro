@@ -132,7 +132,8 @@ function App() {
             <div className="guia__abertura">
               <div className="bandeirolas" aria-hidden="true">{[0, 1, 2, 3, 4].map(i => <i key={i} />)}</div>
               <h2 id="titulo-roteiro">Por dentro<br /><em>do roteiro.</em></h2>
-              <p>O caminho começa no Parque do Povo e passa pela dança dos Tropeiros da Borborema, pelo labirinto das artesãs do Grilo e pela culinária de Pocinhos.</p>
+              <p>A Rota São João o Ano Inteiro convida você a conhecer as pessoas, os lugares e os saberes que mantêm viva a cultura junina para além dos dias de festa.</p>
+              <p>Em dois dias, o roteiro reúne música, dança, artesanato e culinária em Campina Grande, Riachão do Bacamarte e Pocinhos.</p>
               <fieldset className="dias"><legend>Período do roteiro</legend>
                 {['Roteiro completo', 'Dia 1', 'Dia 2'].map((nome, i) => (
                   <label key={nome}><input type="radio" name="dia" value={i} defaultChecked={i === 0} /> {nome}</label>
