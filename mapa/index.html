@@ -17,7 +17,7 @@ body{display:flex;flex-direction:column}
 .leaflet-popup-tip{background:#fff7e8}
 .foto{border-radius:6px}
 @media(max-width:460px){.seletor{display:grid;gap:5px}.seletor details{width:100%;min-width:0}}
-</style><div class="seletor"><span id="rotulo-local">Local no mapa</span><details id="local"><summary aria-labelledby="rotulo-local local-atual"><span id="local-atual">Trajeto completo</span></summary><ul class="seletor__opcoes" aria-label="Escolha uma parada"></ul></details></div><div id="detalhe" hidden style="padding:8px 14px" aria-live="polite"></div><div id="mapa" aria-label="Mapa das paradas do roteiro"></div><script src="leaflet.js"></script><script src="trajeto.js?v=3"></script><script src="percurso.js?v=1"></script><script>
+</style><div class="seletor"><span id="rotulo-local">Local no mapa</span><details id="local"><summary aria-labelledby="rotulo-local local-atual"><span id="local-atual">Trajeto completo</span></summary><ul class="seletor__opcoes" aria-label="Escolha uma parada"></ul></details></div><div id="detalhe" hidden style="padding:8px 14px" aria-live="polite"></div><div id="mapa" aria-label="Mapa das paradas do roteiro"></div><script src="leaflet.js"></script><script src="trajeto.js?v=4"></script><script src="percurso.js?v=1"></script><script>
 const mapa=L.map('mapa',{scrollWheelZoom:false});
 const areaMapa=document.querySelector('#mapa');
 areaMapa.addEventListener('click',()=>mapa.scrollWheelZoom.enable());
