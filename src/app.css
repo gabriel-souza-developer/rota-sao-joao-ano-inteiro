@@ -515,6 +515,25 @@ figcaption {
   background: url('../public/icones/sanfona-junina.svg') center / contain no-repeat;
 }
 
+.guia__abertura .dias::before {
+  content: '';
+  display: block;
+  width: 30px;
+  height: 30px;
+  margin-bottom: 12px;
+  background: url('../public/icones/milho-junino.svg') center / contain no-repeat;
+}
+
+.rodape__marca::after {
+  content: '';
+  display: block;
+  flex: none;
+  width: 34px;
+  height: 34px;
+  margin-inline-start: 8px;
+  background: url('../public/icones/zabumba-junina.svg') center / contain no-repeat;
+}
+
 @media (prefers-reduced-motion: no-preference) {
   .cartaz__texto { animation: entrada-cartaz 560ms ease-out both; }
   .cabecalho__miolo { animation: entrada-cartaz 500ms ease-out both; }
