@@ -12,7 +12,7 @@ select:focus-visible{outline:2px solid #873718;outline-offset:2px}
 </style><label>Local no mapa <select id="local"><option value="">Trajeto completo</option></select></label><div id="detalhe" hidden style="padding:8px 14px" aria-live="polite"></div><div id="mapa" aria-label="Mapa das paradas do roteiro"></div><script src="leaflet.js"></script><script src="trajeto.js"></script><script>
 const mapa=L.map('mapa',{scrollWheelZoom:false});
 L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'}).addTo(mapa);
-const linha=L.geoJSON(trajeto,{style:{color:'#873718',weight:5,opacity:.9}}).addTo(mapa);
+const linha=L.polyline(locais.filter(local=>local.pos).map(local=>local.pos),{color:'#873718',weight:4,opacity:.9,dashArray:'8 8'}).addTo(mapa);
 function enquadrar(){mapa.fitBounds(linha.getBounds(),{padding:[25,25]});}
 enquadrar();
 const seletor=document.querySelector('select'),detalhe=document.querySelector('#detalhe');
