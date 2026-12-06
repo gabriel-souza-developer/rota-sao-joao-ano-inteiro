@@ -9,20 +9,21 @@ select:focus-visible{outline:2px solid #873718;outline-offset:2px}
 .leaflet-popup-tip{background:#fff7e8}
 .foto{border-radius:6px}
 @media(max-width:460px){label{display:grid;gap:5px}select{width:100%}}
-</style><label>Local no mapa <select id="local"><option value="">Trajeto completo</option></select></label><div id="mapa" aria-label="Mapa das três cidades"></div><script src="leaflet.js"></script><script src="trajeto.js"></script><script>
+</style><label>Local no mapa <select id="local"><option value="">Trajeto completo</option></select></label><div id="detalhe" hidden style="padding:8px 14px" aria-live="polite"></div><div id="mapa" aria-label="Mapa das paradas do roteiro"></div><script src="leaflet.js"></script><script src="trajeto.js"></script><script>
 const mapa=L.map('mapa',{scrollWheelZoom:false});
 L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'}).addTo(mapa);
 const linha=L.geoJSON(trajeto,{style:{color:'#873718',weight:5,opacity:.9}}).addTo(mapa);
 function enquadrar(){mapa.fitBounds(linha.getBounds(),{padding:[25,25]});}
 enquadrar();
-const seletor=document.querySelector('select');
+const seletor=document.querySelector('select'),detalhe=document.querySelector('#detalhe');
 const pinos=locais.map((local,i)=>{
  seletor.add(new Option(local.title,String(i)));
  const caixa=document.createElement('div'),titulo=document.createElement('strong'),foto=document.createElement('img'),nota=document.createElement('small');
  titulo.textContent=local.title;foto.src='../fotos/'+local.photo;foto.alt='';foto.className='foto';nota.textContent=local.note;caixa.append(titulo,foto,nota);
+ if(!local.pos)return {caixa};
  const pino=L.marker(local.pos,{title:local.title,alt:local.title,icon:L.divIcon({className:'pino',html:'<img width="17" height="17" alt="" src="bandeira.svg">',iconSize:[28,28]})}).addTo(mapa).bindPopup(caixa);
- pino.on('popupopen',()=>{seletor.value=String(i)});return pino;
+ pino.on('popupopen',()=>{detalhe.hidden=true;seletor.value=String(i)});return pino;
 });
-seletor.onchange=()=>{if(seletor.value===''){mapa.closePopup();enquadrar();return;}const p=pinos[Number(seletor.value)];mapa.setView(p.getLatLng(),14);p.openPopup();};
+seletor.onchange=()=>{detalhe.hidden=true;if(seletor.value===''){mapa.closePopup();enquadrar();return;}const p=pinos[Number(seletor.value)];if(p.caixa){mapa.closePopup();detalhe.replaceChildren(p.caixa);detalhe.hidden=false;return;}mapa.setView(p.getLatLng(),14);p.openPopup();};
 new ResizeObserver(()=>{mapa.invalidateSize();if(seletor.value==='')enquadrar()}).observe(document.querySelector('#mapa'));
 </script></html>
