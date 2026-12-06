@@ -37,6 +37,7 @@ const imagensParadas: Record<number, string> = {
   3: 'parada-04-hotel-mais-1.jpg',
   4: 'parada-05-comunidade-quilombola-do-grilo.jpg',
   6: 'parada-07-bodega-do-seu-regi.jpg',
+  7: 'parada-08-centro-de-artesanato.jpg',
   8: 'parada-09-casa-de-barro.jpg',
   9: 'parada-10-museu-digital-do-sesi.jpg',
 }
@@ -149,7 +150,7 @@ function App() {
         <section id="mapa" className="mapa-rota" aria-labelledby="titulo-mapa">
           <h2 id="titulo-mapa">A rota no mapa</h2>
           <p>O percurso rodoviário liga as paradas na ordem do roteiro. Algumas localizações são aproximadas; confirme os endereços antes da viagem.</p>
-          <iframe loading="lazy" title="Mapa interativo da Rota São João" src={`${import.meta.env.BASE_URL}mapa/index.html?v=3`} />
+          <iframe loading="lazy" title="Mapa interativo da Rota São João" src={`${import.meta.env.BASE_URL}mapa/index.html?v=4`} />
           <nav className="mapa-acoes" aria-label="Depois do mapa">
             <a className="link-etapa" href="#roteiro">Rever dias e horários</a>
             <a className="link-etapa" href="#contato">Como participar <span aria-hidden="true">↓</span></a>

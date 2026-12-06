@@ -480,6 +480,11 @@ figcaption {
 .rodape__perfil svg { flex: none; }
 
 .creditos {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 24px;
   margin-block: 28px 0;
   padding-top: 18px;
   border-top: 1px solid var(--cor-fio);
@@ -488,6 +493,7 @@ figcaption {
 }
 
 .creditos a { font-size: inherit; }
+.creditos__desenvolvedor { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; }
 
 @media (prefers-reduced-motion: no-preference) {
   .cartaz__texto { animation: entrada-cartaz 560ms ease-out both; }
