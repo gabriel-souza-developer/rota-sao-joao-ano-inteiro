@@ -61,6 +61,8 @@ const paradas = programacao.map(([horario, nome, cidade, descricao], indice) => 
 const linksPrincipais = [
   { href: '#inicio', titulo: 'Início' },
   { href: '#roteiro', titulo: 'Roteiro' },
+  { href: '#dia-1', titulo: 'Dia 1' },
+  { href: '#dia-2', titulo: 'Dia 2' },
   { href: '#mapa', titulo: 'Mapa' },
   { href: '#contato', titulo: 'Contato' },
 ]
@@ -79,7 +81,10 @@ function App() {
   return (
     <>
       <a className="pular" href="#conteudo">Pular para o conteúdo</a>
-      <header id="inicio" className="cabecalho">
+      <header id="inicio" className="cabecalho" onClick={evento => {
+        const link = (evento.target as Element).closest<HTMLAnchorElement>('a[href="#dia-1"], a[href="#dia-2"]')
+        if (link) document.querySelector<HTMLInputElement>(`input[name="dia"][value="${link.hash === '#dia-1' ? '1' : '2'}"]`)?.click()
+      }}>
         <div className="cabecalho__miolo">
           <a className="marca" href="#inicio">
             <img src={logo} alt="" width="52" height="52" />
@@ -149,8 +154,8 @@ function App() {
               </fieldset>
             </div>
             <div className="programacao">
-              <section className="dia-um"><h3>Dia 1 <small>7 paradas</small></h3><Paradas paradas={paradas.slice(0, 7)} /></section>
-              <section className="dia-dois"><h3>Dia 2 <small>4 paradas</small></h3><Paradas paradas={paradas.slice(7)} /></section>
+              <section id="dia-1" className="dia-um"><h3>Dia 1 <small>7 paradas</small></h3><Paradas paradas={paradas.slice(0, 7)} /></section>
+              <section id="dia-2" className="dia-dois"><h3>Dia 2 <small>4 paradas</small></h3><Paradas paradas={paradas.slice(7)} /></section>
               <a className="link-etapa" href="#mapa">Ver percurso no mapa <span aria-hidden="true">↓</span></a>
             </div>
           </div>

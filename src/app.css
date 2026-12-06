@@ -618,6 +618,8 @@ figcaption {
     z-index: 1;
   }
 
+  .parada--alcancada::before { background: var(--cor-terracota); }
+
   .convite__texto { padding-inline-end: 40px; }
 
   .convite__foto {
@@ -648,6 +650,7 @@ figcaption {
 }
 
 @media (min-width: 761px) {
+  .parada { border-bottom: 1px solid var(--cor-fio); }
   .cartaz__miolo { max-width: none; }
   .cartaz__texto {
     padding-left: max(var(--margem), calc(50vw + -600px));

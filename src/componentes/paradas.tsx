@@ -23,6 +23,9 @@ export function Paradas({ paradas }: { paradas: readonly Parada[] }) {
       const limites = elemento.getBoundingClientRect()
       const progresso = limites.height ? Math.max(0, Math.min(1, (window.innerHeight * 0.65 - limites.top) / limites.height)) : 0
       elemento.style.setProperty('--progresso-rota', `${progresso * 100}%`)
+      elemento.querySelectorAll<HTMLElement>('.parada').forEach(parada => {
+        parada.classList.toggle('parada--alcancada', limites.height > 0 && parada.offsetTop + 32 <= limites.height * progresso)
+      })
     }
     const solicitarAtualizacao = () => {
       if (!quadro) quadro = window.requestAnimationFrame(atualizar)
