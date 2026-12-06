@@ -290,6 +290,8 @@ figcaption {
   line-height: 1.65;
 }
 
+.guia__abertura p + p { margin-top: 1em; }
+
 .indice { margin-top: 24px; }
 
 .indice ul { flex-direction: column; }
