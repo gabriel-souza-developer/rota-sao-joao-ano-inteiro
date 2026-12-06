@@ -518,10 +518,14 @@ figcaption {
 .guia__abertura .dias::before {
   content: '';
   display: block;
-  width: 30px;
-  height: 30px;
-  margin-bottom: 12px;
-  background: url('../public/icones/milho-junino.svg') center / contain no-repeat;
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 24px;
+  height: 24px;
+  background: var(--cor-terracota);
+  mask: url('../public/icones/bandeirinha.svg') center / contain no-repeat;
+  transform: rotate(90deg);
 }
 
 .rodape__marca::after {
@@ -659,7 +663,7 @@ figcaption {
 .dias {border:0; padding:0; margin:24px 0 0;}
 .dias legend {font-weight:700; margin-bottom:8px;}
 .menu-celular summary {display:inline-flex; align-items:center; min-height:44px; padding:0 10px; cursor:pointer; border:1px solid var(--cor-fio); border-radius:var(--raio-pilula);}
-.dias {display:flex; align-items:baseline; gap:clamp(12px, 2vw, 24px); border-bottom:1px solid var(--cor-fio);}
+.dias {position:relative; display:flex; align-items:baseline; gap:clamp(12px, 2vw, 24px); padding-top:36px; border-bottom:1px solid var(--cor-fio);}
 .dias legend, .dias input {position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%);}
 .dias label {position:relative; display:inline-flex; align-items:center; min-height:46px; cursor:pointer; font:600 .94rem Archivo,sans-serif; white-space:nowrap;}
 .dias label:has(:checked)::after {position:absolute; content:''; inset:auto 0 -1px; height:3px; background:var(--cor-terracota);}
