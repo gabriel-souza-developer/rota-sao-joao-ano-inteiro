@@ -37,6 +37,8 @@
 
 html { scroll-behavior: smooth; }
 
+section[id] { scroll-margin-top: 20px; }
+
 body {
   margin: 0;
   background: var(--cor-creme);
@@ -515,7 +517,6 @@ figcaption {
 
 @media (prefers-reduced-motion: no-preference) {
   .cartaz__texto { animation: entrada-cartaz 560ms ease-out both; }
-  .cabecalho__miolo { animation: entrada-cartaz 500ms ease-out both; }
   .cartaz__foto { animation: entrada-foto 800ms ease-out both; }
   .faixa-percurso { animation: entrada-cartaz 650ms 100ms ease-out both; }
   .indice a::before { transition: opacity var(--duracao-indice) ease; }
@@ -523,13 +524,11 @@ figcaption {
   .parada:hover .parada__imagem img { transform: scale(1.025); }
   .parada__parceiro, .link-etapa { transition: color 180ms ease; }
   .parada__parceiro:hover, .link-etapa:hover { color: var(--cor-terracota); }
+  .entrada-visivel { animation: entrada-secao 650ms ease-out both; }
+  .menu-celular[open] .menu-celular__painel { animation: entrada-menu 260ms ease-out both; }
+  .menu-celular[open] nav > * { animation: entrada-cartaz 350ms ease-out both; }
 
   @supports (animation-timeline: view()) {
-    .parada__info, .mapa-rota h2, .mapa-rota > p, .convite__texto {
-      animation: entrada-secao linear both;
-      animation-timeline: view();
-      animation-range: entry 0% entry 45%;
-    }
     .parada__imagem img {
       animation: entrada-foto linear both;
       animation-timeline: view();
@@ -556,6 +555,11 @@ figcaption {
 
 @keyframes entrada-secao {
   from { opacity: .75; transform: translateY(14px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes entrada-menu {
+  from { opacity: .65; transform: translateY(-8px); }
   to { opacity: 1; transform: translateY(0); }
 }
 
@@ -683,7 +687,9 @@ figcaption {
 .menu-celular {display:none; position:relative;}
 .dias {border:0; padding:0; margin:24px 0 0;}
 .dias legend {font-weight:700; margin-bottom:8px;}
-.menu-celular summary {display:inline-flex; align-items:center; min-height:44px; padding:0 10px; cursor:pointer; border:1px solid var(--cor-fio); border-radius:var(--raio-pilula);}
+.menu-celular summary {display:inline-flex; align-items:center; min-height:44px; padding:0 10px; cursor:pointer; border:1px solid var(--cor-fio); border-radius:var(--raio-pilula); list-style:none;}
+.menu-celular summary::-webkit-details-marker {display:none;}
+.menu-celular__fechar {display:none;}
 .dias {position:relative; display:flex; align-items:baseline; gap:clamp(12px, 2vw, 24px); border-bottom:1px solid var(--cor-fio);}
 .dias legend, .dias input {position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%);}
 .dias label {position:relative; display:inline-flex; align-items:center; min-height:46px; cursor:pointer; font:600 .94rem Archivo,sans-serif; white-space:nowrap;}
@@ -697,8 +703,17 @@ figcaption {
 @media(max-width:760px){
   .cabecalho .navegacao-principal {display:none;}
   .menu-celular {display:block;}
-  .menu-celular nav {position:absolute; z-index:20; right:0; top:100%; min-width:155px; padding:10px 16px; background:var(--cor-creme); border:1px solid var(--cor-fio);}
-  .menu-celular ul {flex-direction:column;}
+  .menu-celular[open] summary {position:fixed; z-index:62; top:max(16px, env(safe-area-inset-top)); right:max(20px, env(safe-area-inset-right)); width:48px; height:48px; justify-content:center; background:var(--cor-creme); border-radius:12px;}
+  .menu-celular[open] .menu-celular__abrir {display:none;}
+  .menu-celular[open] .menu-celular__fechar {display:block; font-size:2rem; line-height:1;}
+  .menu-celular__painel {position:fixed; z-index:61; inset:0; overflow-y:auto; overscroll-behavior:contain; padding:max(20px, env(safe-area-inset-top)) max(24px, env(safe-area-inset-right)) max(32px, env(safe-area-inset-bottom)) max(24px, env(safe-area-inset-left)); background:var(--cor-creme);}
+  .menu-celular__marca {display:flex; align-items:center; gap:10px; min-height:52px; padding-right:60px; font-size:.8rem; line-height:1.15; text-transform:uppercase;}
+  .menu-celular__marca img {border-radius:50%;}
+  .menu-celular nav {display:grid; gap:18px; margin-top:36px;}
+  .menu-celular nav > a:not(.menu-celular__whatsapp), .menu-celular__grupo > a {display:inline-block; width:fit-content; font:600 1.8rem Fraunces,Georgia,serif; text-decoration:none;}
+  .menu-celular__dias {display:flex; flex-wrap:wrap; gap:10px; margin-top:12px;}
+  .menu-celular__dias a {display:inline-flex; align-items:center; justify-content:center; min-height:48px; padding:0 18px; border-radius:10px; background:var(--cor-selo); color:var(--cor-petroleo-escuro); font-weight:700; text-decoration:none;}
+  .menu-celular__whatsapp {display:flex; align-items:center; justify-content:center; min-height:52px; padding:12px; margin-top:8px; border-radius:10px; background:var(--cor-ouro); color:var(--cor-vinho); font-weight:700; text-align:center; text-decoration:none;}
 }
 
 .bandeirolas {display:flex; width:fit-content; gap:3px; margin-bottom:18px; border-top:1px solid var(--cor-vinho);}

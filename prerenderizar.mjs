@@ -78,6 +78,7 @@ try {
     // do zero a cada carregamento real, com ou sem JS.
     const html = await pagina.evaluate(() => {
       document.documentElement.classList.remove("js", "fx-js", "fx-pronto", "fx-reduzido");
+      document.querySelectorAll(".entrada-visivel").forEach((el) => el.classList.remove("entrada-visivel"));
       document.querySelectorAll(".fx-em-cena").forEach((el) => el.classList.remove("fx-em-cena"));
       document.querySelectorAll("[data-fx], [data-etapa]").forEach((el) => {
         el.style.transitionDelay = "";

@@ -74,8 +74,39 @@ function App() {
     const fecharFora = (evento: PointerEvent) => {
       if (menu.current?.open && !menu.current.contains(evento.target as Node)) menu.current.open = false
     }
+    const ajustarMenu = () => {
+      if (window.innerWidth > 760 && menu.current?.open) menu.current.open = false
+    }
+    const fecharComEscape = (evento: KeyboardEvent) => {
+      if (evento.key === 'Escape' && menu.current?.open) {
+        menu.current.open = false
+        menu.current.querySelector('summary')?.focus()
+      }
+    }
     document.addEventListener('pointerdown', fecharFora)
-    return () => document.removeEventListener('pointerdown', fecharFora)
+    document.addEventListener('keydown', fecharComEscape)
+    window.addEventListener('resize', ajustarMenu)
+    return () => {
+      document.removeEventListener('pointerdown', fecharFora)
+      document.removeEventListener('keydown', fecharComEscape)
+      window.removeEventListener('resize', ajustarMenu)
+    }
+  }, [])
+
+  useEffect(() => () => { document.body.style.overflow = '' }, [])
+
+  useEffect(() => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return
+    const observador = new IntersectionObserver(entradas => {
+      entradas.forEach(entrada => {
+        if (entrada.isIntersecting) {
+          entrada.target.classList.add('entrada-visivel')
+          observador.unobserve(entrada.target)
+        }
+      })
+    }, { threshold: 0.15 })
+    document.querySelectorAll('.parada__info, .mapa-rota h2, .mapa-rota > p, .convite__texto').forEach(elemento => observador.observe(elemento))
+    return () => observador.disconnect()
   }, [])
 
   return (
@@ -91,17 +122,32 @@ function App() {
             <span>Rota São João<br /><small>O Ano Inteiro</small></span>
           </a>
           <Navegacao rotulo="Navegação principal" links={linksPrincipais} className="navegacao-principal" />
-          <details className="menu-celular" ref={menu} onKeyDown={evento => {
-            if (evento.key === 'Escape' && menu.current) {
-              menu.current.open = false
-              menu.current.querySelector('summary')?.focus()
+          <details className="menu-celular" ref={menu} onToggle={evento => {
+            document.body.style.overflow = evento.currentTarget.open ? 'hidden' : ''
+          }} onKeyDown={evento => {
+            if (evento.key === 'Tab' && menu.current?.open) {
+              const itens = Array.from(menu.current.querySelectorAll<HTMLElement>('summary, a[href]'))
+              const primeiro = itens[0]
+              const ultimo = itens[itens.length - 1]
+              if (evento.shiftKey && document.activeElement === primeiro) { evento.preventDefault(); ultimo.focus() }
+              else if (!evento.shiftKey && document.activeElement === ultimo) { evento.preventDefault(); primeiro.focus() }
             }
           }}>
-            <summary>☰ Menu</summary>
-            <div onClick={evento => {
+            <summary aria-label="Abrir ou fechar menu"><span className="menu-celular__abrir">☰ Menu</span><span className="menu-celular__fechar" aria-hidden="true">×</span></summary>
+            <div className="menu-celular__painel" onClick={evento => {
               if ((evento.target as Element).closest('a') && menu.current) menu.current.open = false
             }}>
-              <Navegacao rotulo="Menu principal" links={linksPrincipais} />
+              <div className="menu-celular__marca"><img src={logo} alt="" width="52" height="52" /><strong>Rota São João<br />O Ano Inteiro</strong></div>
+              <nav aria-label="Menu principal">
+                <a href="#inicio">Início</a>
+                <div className="menu-celular__grupo">
+                  <a href="#roteiro">Roteiro</a>
+                  <div className="menu-celular__dias"><a href="#dia-1">Dia 1</a><a href="#dia-2">Dia 2</a></div>
+                </div>
+                <a href="#mapa">Mapa</a>
+                <a href="#contato">Contato</a>
+                {whatsappRota && <a className="menu-celular__whatsapp" href={whatsappRota}>Conversar pelo WhatsApp</a>}
+              </nav>
             </div>
           </details>
         </div>
