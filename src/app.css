@@ -325,7 +325,6 @@ figcaption {
 .paradas {
   margin: 0;
   padding: 0;
-  border-top: 1px solid var(--cor-fio);
   list-style: none;
 }
 
@@ -335,7 +334,6 @@ figcaption {
   align-items: center;
   gap: 24px;
   padding-block: 28px;
-  border-bottom: 1px solid var(--cor-fio);
   scroll-margin-top: 28px;
 }
 
@@ -515,17 +513,6 @@ figcaption {
   background: url('../public/icones/sanfona-junina.svg') center / contain no-repeat;
 }
 
-.guia__abertura .dias::before {
-  content: '';
-  display: block;
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 24px;
-  height: 24px;
-  background: url('../public/icones/triangulo-forro.svg') center / contain no-repeat;
-}
-
 @media (prefers-reduced-motion: no-preference) {
   .cartaz__texto { animation: entrada-cartaz 560ms ease-out both; }
   .cabecalho__miolo { animation: entrada-cartaz 500ms ease-out both; }
@@ -603,9 +590,19 @@ figcaption {
   }
 
   .paradas {
-    border-top: 0;
+    position: relative;
     border-inline-start: 2px solid var(--cor-fio);
     margin-inline-start: 5px;
+  }
+
+  .paradas::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -2px;
+    width: 2px;
+    height: var(--progresso-rota, 0%);
+    background: var(--cor-terracota);
   }
 
   .parada::before {
@@ -618,24 +615,7 @@ figcaption {
     border: 2px solid var(--cor-terracota);
     border-radius: 50%;
     background: var(--cor-creme);
-  }
-
-  @media (prefers-reduced-motion: no-preference) {
-    @supports (animation-timeline: view()) {
-      .parada::after {
-        content: '';
-        position: absolute;
-        top: 0;
-        bottom: 0;
-        left: -2px;
-        width: 2px;
-        background: var(--cor-terracota);
-        transform-origin: top;
-        animation: progresso-parada linear both;
-        animation-timeline: view();
-        animation-range: entry 10% exit 70%;
-      }
-    }
+    z-index: 1;
   }
 
   .convite__texto { padding-inline-end: 40px; }
@@ -651,11 +631,6 @@ figcaption {
 
   .rodape__miolo { flex-direction: column; }
   .rodape__grupos { grid-template-columns: minmax(0, 1fr); }
-}
-
-@keyframes progresso-parada {
-  from { transform: scaleY(0); }
-  to { transform: scaleY(1); }
 }
 
 @media (max-width: 390px) {
@@ -706,7 +681,7 @@ figcaption {
 .dias {border:0; padding:0; margin:24px 0 0;}
 .dias legend {font-weight:700; margin-bottom:8px;}
 .menu-celular summary {display:inline-flex; align-items:center; min-height:44px; padding:0 10px; cursor:pointer; border:1px solid var(--cor-fio); border-radius:var(--raio-pilula);}
-.dias {position:relative; display:flex; align-items:baseline; gap:clamp(12px, 2vw, 24px); padding-top:36px; border-bottom:1px solid var(--cor-fio);}
+.dias {position:relative; display:flex; align-items:baseline; gap:clamp(12px, 2vw, 24px); border-bottom:1px solid var(--cor-fio);}
 .dias legend, .dias input {position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%);}
 .dias label {position:relative; display:inline-flex; align-items:center; min-height:46px; cursor:pointer; font:600 .94rem Archivo,sans-serif; white-space:nowrap;}
 .dias label:has(:checked)::after {position:absolute; content:''; inset:auto 0 -1px; height:3px; background:var(--cor-terracota);}
