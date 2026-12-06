@@ -56,7 +56,7 @@ const paradas = programacao.map(([horario, nome, cidade, descricao], indice) => 
   descricao,
   ancora: trechos.find(trecho => trecho.inicio === indice)?.id,
   imagem: `${fotos}${imagensParadas[indice] ?? `parada-${String(indice + 1).padStart(2, '0')}.jpg`}`,
-  parceiro: parceiros[indice],
+  parceiro: import.meta.env.VITE_EXIBIR_PARCEIROS === 'true' ? parceiros[indice] : undefined,
 }))
 const linksPrincipais = [
   { href: '#inicio', titulo: 'Início' },
@@ -220,12 +220,12 @@ function App() {
           <div className="convite__miolo">
             <div className="convite__texto">
               <h2 id="titulo-contato">Vamos conhecer<br /><em>essa rota?</em></h2>
-              <p>Se quiser saber mais sobre as oficinas, os encontros com as quadrilhas ou o percurso entre as cidades, fale com a gente pelo WhatsApp.</p>
-              {whatsappRota && (
+              <p>Se quiser saber mais sobre as oficinas, os encontros com as quadrilhas ou o percurso entre as cidades, fale com a gente.</p>
+              {whatsappRota ? (
                 <span data-beam="">
                   <DiscoverButton href={whatsappRota} label="Conversar pelo WhatsApp" icon={<IconeWhatsApp />} />
                 </span>
-              )}
+              ) : <a className="botao" href="https://www.instagram.com/rotasaojoaooanointeiro/">Conversar pelo Instagram ↗</a>}
             </div>
             <figure className="convite__foto">
               <img src={`${fotos}rota-sao-joao-encerramento.jpg`} alt="Rota São João o Ano Inteiro" width="1600" height="1067" loading="lazy" />
