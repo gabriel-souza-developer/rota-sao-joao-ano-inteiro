@@ -7,8 +7,8 @@ const locais = [
  {title:'Comunidade Quilombola do Grilo',pos:[-7.22089,-35.66157],note:'Referência aproximada da comunidade; confirmar ponto de encontro.',photo:'parada-05-comunidade-quilombola-do-grilo.jpg'},
  {title:'Fábrica Junina Moleka 100 Vergonha',pos:[-7.2466778,-35.9240983],note:'Referência aproximada da Rua dos Cumarus, 100. Foto ilustrativa.',photo:'parada-06.jpg'},
  {title:'Bodega do Seu Regi',pos:[-7.2356826,-35.8908298],note:'Referência aproximada da Rua Odon Bezerra, 175; confirmar endereço.',photo:'parada-07-bodega-do-seu-regi.jpg'},
- {title:'Centro de Artesanato',pos:null,note:'Pocinhos: localização exata ainda não confirmada. Foto ilustrativa.',photo:'parada-08.jpg'},
- {title:'Casa de Barro',pos:null,note:'Sítio Catolé de Cima, zona rural de Pocinhos; localização exata ainda não confirmada.',photo:'parada-09-casa-de-barro.jpg'},
+ {title:'Centro de Artesanato',pos:[-7.06658,-36.0668],note:'Referência: centro de Pocinhos, não a localização exata do artesanato. Foto ilustrativa.',photo:'parada-08.jpg'},
+ {title:'Casa de Barro',pos:[-7.027187196980153,-36.06570129260523],note:'Localização informada para a Casa de Barro.',photo:'parada-09-casa-de-barro.jpg'},
  {title:'Museu Digital do SESI',pos:[-7.2260575,-35.8843925],note:'Localização do atrativo.',photo:'parada-10-museu-digital-do-sesi.jpg'},
  {title:'Expressão Junina',pos:[-7.2733659,-35.9264873],note:'Referência aproximada da Rua Viçosa, 127. Foto ilustrativa.',photo:'parada-11.jpg'}
 ];
