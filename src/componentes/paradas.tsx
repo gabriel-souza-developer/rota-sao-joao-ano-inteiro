@@ -19,7 +19,7 @@ export function Paradas({ paradas }: { paradas: readonly Parada[] }) {
               <span className="selo selo--horario" data-slot="badge">{horario}</span>
               {cidade && <span>{cidade}</span>}
             </p>
-            <h3 data-slot="item-title">{nome}</h3>
+            <h4 data-slot="item-title">{nome}</h4>
             <p className="descricao" data-slot="item-description">{descricao}</p>
             {parceiro && <a className="parada__parceiro" href={`https://www.instagram.com/${parceiro}/`} target="_blank" rel="noopener noreferrer" aria-label={`Instagram de ${nome}: @${parceiro}`}>@{parceiro} ↗</a>}
           </div>

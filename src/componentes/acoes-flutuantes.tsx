@@ -14,9 +14,7 @@ export function IconeWhatsApp({ className }: { className?: string }) {
 }
 
 type Props = {
-  /** Texto que expande no hover (desktop) */
   texto?: string;
-  /** Âncora do topo da página */
   topo?: string;
 };
 

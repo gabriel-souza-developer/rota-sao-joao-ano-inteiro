@@ -162,7 +162,7 @@ a:focus-visible {
 .cartaz h1,
 .guia h2,
 .convite h2,
-.parada h3 {
+.parada h4 {
   font-family: Fraunces, Georgia, serif;
   text-wrap: balance;
 }
@@ -354,7 +354,7 @@ figcaption {
   color: var(--cor-petroleo-escuro);
 }
 
-.parada h3 {
+.parada h4 {
   margin: 0;
   font-size: clamp(1.45rem, 2.65vw, 2.1rem);
   line-height: 1.13;
@@ -523,9 +523,7 @@ figcaption {
   left: 0;
   width: 24px;
   height: 24px;
-  background: var(--cor-terracota);
-  mask: url('../public/icones/bandeirinha.svg') center / contain no-repeat;
-  transform: rotate(90deg);
+  background: url('../public/icones/triangulo-forro.svg') center / contain no-repeat;
 }
 
 .rodape__marca::after {
@@ -628,7 +626,6 @@ figcaption {
   .indice a[aria-current] { border-color: currentColor; }
 }
 
-/* O cartaz usa a mesma margem de leitura do cabeçalho e do roteiro. */
 @media (min-width: 761px) {
   .cartaz__miolo { max-width: none; }
   .cartaz__texto {
@@ -681,7 +678,7 @@ figcaption {
 }
 
 .bandeirolas {display:flex; width:fit-content; gap:3px; margin-bottom:18px; border-top:1px solid var(--cor-vinho);}
-.bandeirolas i {width:22px; height:22px; background:var(--cor-terracota); mask:url('/icones/bandeirinha.svg') center / contain no-repeat; transform:rotate(90deg);}
+.bandeirolas i {width:22px; height:22px; background:var(--cor-terracota); mask:url('../public/icones/bandeirinha.svg') center / contain no-repeat; transform:rotate(90deg);}
 .bandeirolas i:nth-child(3n + 2) {background:var(--cor-petroleo);}
 .bandeirolas i:nth-child(3n) {background:var(--cor-ouro);}
 .programacao section > h3 small {font:600 .85rem Archivo,sans-serif; color:var(--cor-petroleo); margin-inline-start:8px; white-space:nowrap;}
@@ -704,3 +701,5 @@ figcaption {
 .programacao > .link-etapa {margin-top:16px;}
 .mapa-acoes {display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 24px;margin-top:8px;}
 @media(max-width:760px){.mapa-acoes {padding-inline-end:48px;}}
+.menu-celular summary:focus-visible {outline:2px solid var(--cor-terracota);outline-offset:4px;}
+@media(max-width:360px){.dias {gap:10px;flex-wrap:wrap;} .dias label {white-space:normal;}}

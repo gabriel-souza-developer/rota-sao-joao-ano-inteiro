@@ -1,8 +1,3 @@
-/* Ações flutuantes (padrão em todo projeto): ver acoes-flutuantes.tsx.
- * Cores: defina --flutuante-acento, --flutuante-acento-escuro,
- * --flutuante-sobre-acento, --flutuante-superficie, --flutuante-tinta e
- * --flutuante-fio no :root do projeto. Os valores após a vírgula são reserva. */
-
 .acoes-flutuantes {
   position: fixed;
   right: max(1rem, env(safe-area-inset-right));
@@ -68,7 +63,6 @@
   }
 }
 
-/* Voltar ao topo: acima do WhatsApp, centralizado nele. */
 .topo-flutuante {
   display: grid;
   place-items: center;

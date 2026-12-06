@@ -1,4 +1,4 @@
-import { useRef } from 'react'
+import { useEffect, useRef } from 'react'
 import { AcoesFlutuantes, IconeWhatsApp } from './componentes/acoes-flutuantes'
 import { whatsappRota } from './componentes/contato'
 import { DiscoverButton } from './componentes/discover-button'
@@ -67,6 +67,14 @@ const linksPrincipais = [
 
 function App() {
   const menu = useRef<HTMLDetailsElement>(null)
+
+  useEffect(() => {
+    const fecharFora = (evento: PointerEvent) => {
+      if (menu.current?.open && !menu.current.contains(evento.target as Node)) menu.current.open = false
+    }
+    document.addEventListener('pointerdown', fecharFora)
+    return () => document.removeEventListener('pointerdown', fecharFora)
+  }, [])
 
   return (
     <>
