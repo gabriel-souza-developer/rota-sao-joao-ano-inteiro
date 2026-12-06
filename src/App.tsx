@@ -148,7 +148,7 @@ function App() {
 
         <section id="mapa" className="mapa-rota" aria-labelledby="titulo-mapa">
           <h2 id="titulo-mapa">A rota no mapa</h2>
-          <p>Percurso rodoviário de referência entre as cidades, não um trajeto exato entre as paradas. Selecione uma parada para conhecer sua localização.</p>
+          <p>As linhas pontilhadas ligam as paradas na ordem do roteiro, mas não representam caminhos pelas ruas. Algumas posições são aproximadas; selecione uma parada para saber mais.</p>
           <iframe loading="lazy" title="Mapa interativo da Rota São João" src={`${import.meta.env.BASE_URL}mapa/index.html`} />
           <nav className="mapa-acoes" aria-label="Depois do mapa">
             <a className="link-etapa" href="#roteiro">Rever dias e horários</a>
