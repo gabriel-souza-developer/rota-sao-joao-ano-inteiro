@@ -10,4 +10,4 @@ Prévia da rota turística em React, TypeScript e Vite.
 - Durante ajustes, use `npm run dev`. Para publicar, gere `npm run build` com Chromium disponível e atualize a branch `gh-pages` com o conteúdo de `dist/`. O build já inclui o wireframe em `dist/estudos/`.
 - Algumas fotos ainda são ilustrativas. Fontes e informações das imagens em `FOTOS-ORIGEM.md`.
 - O site permite indexação; `public/robots.txt` e `public/sitemap.xml` apontam para o domínio próprio. O wireframe permanece com `noindex`.
-- O WhatsApp informado pela organização é provisório; o canal definitivo segue pendente.
+- O WhatsApp da rota usa o número informado pela organização; pode ser sobrescrito por `VITE_WHATSAPP_ROTA` no build.
